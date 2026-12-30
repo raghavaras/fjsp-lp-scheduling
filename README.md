@@ -105,6 +105,10 @@ LP rounding for tardiness beats the best dispatch rule on 9 of 10 instances (not
 
 ![Mk04 Gantt](results/gantt_mk04.png)
 
+## Randomized approximation on Mk06
+
+A separate experiment on one instance, [experiments/randomized_mk06/](experiments/randomized_mk06/README.md): rollout of a randomized MWKR policy with pruning by a ready-time-adjusted load LP, and the pipeline assignment/load LP, rounding, random delays (Shmoys-Stein-Wein style), flattening and left shift. On Mk06, rollout reaches 69-70 and plain random sampling of the same policy reaches 68; the best random-delay schedule is 76 after left shift.
+
 ## Installation and use
 
 ~~~
@@ -134,6 +138,7 @@ fjsp/cpsat.py       CP-SAT models
 data/brandimarte/   Mk01-Mk10
 results/            results.csv, summary.md, logs, Gantt charts
 tests/              pytest tests
+experiments/randomized_mk06/  randomized approximation experiment on Mk06
 ~~~
 
 ## Limitations

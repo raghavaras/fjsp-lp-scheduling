@@ -1,0 +1,38 @@
+{
+ "lb_headtail": 48,
+ "T_opt_continuous": 47.4074074074074,
+ "points": {
+  "Tstar_48": {
+   "T": 48.0,
+   "fractional_values_job_limited_lp": 24,
+   "fractional_values_load_only_lp": 9,
+   "lst_load_only": {
+    "fractional_ops": 4,
+    "matching_found": true,
+    "fallback": null
+   },
+   "lst_job_limited": {
+    "fractional_ops": 12,
+    "matching_found": false,
+    "fallback": "dependent_rounding",
+    "steps": 11
+   }
+  },
+  "Topt": {
+   "T": 47.4074074074074,
+   "fractional_values_job_limited_lp": 26,
+   "fractional_values_load_only_lp": 16,
+   "lst_load_only": {
+    "fractional_ops": 8,
+    "matching_found": true,
+    "fallback": null
+   },
+   "lst_job_limited": {
+    "fractional_ops": 13,
+    "matching_found": false,
+    "fallback": "dependent_rounding",
+    "steps": 13
+   }
+  }
+ }
+}
