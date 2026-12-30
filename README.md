@@ -16,7 +16,7 @@ Flexible job shop scheduling (FJSP), the core problem behind production planning
 * **LP lower bounds** on Mk01–Mk10: an assignment LP with heads and tails, solved in about 20 ms, closes the gap to the best-known makespan on 5 of 10 instances.
 * **Reference:** OR-Tools CP-SAT matches the best-known makespan on 8 of 10 instances within 60 s on 8 cores.
 
-**Tools:** Python, HiGHS (`highspy`), OR-Tools CP-SAT, NumPy, matplotlib, pytest, with an independent feasibility checker run on every schedule.
+**Tools:** Python, HiGHS (`highspy`), OR-Tools CP-SAT, NumPy, matplotlib, pytest, with an independent feasibility checker run on every schedule. Coding assisted by Grok.
 
 ---
 
