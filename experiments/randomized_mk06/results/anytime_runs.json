@@ -1,0 +1,3033 @@
+[
+ {
+  "makespan": 70,
+  "trace": [
+   {
+    "time": 0.0034770580095937476,
+    "makespan": 77
+   },
+   {
+    "time": 0.008559474008507095,
+    "makespan": 74
+   },
+   {
+    "time": 0.019579669009544887,
+    "makespan": 72
+   },
+   {
+    "time": 0.025947029003873467,
+    "makespan": 70
+   }
+  ],
+  "runtime": 0.5003313110064482,
+  "iterations": 518,
+  "restarts": 1,
+  "method": "rollout",
+  "budget": 0.5,
+  "seed": 0,
+  "ratio_lb": 1.4583333333333333
+ },
+ {
+  "makespan": 69,
+  "trace": [
+   {
+    "time": 0.0017488300072727725,
+    "makespan": 75
+   },
+   {
+    "time": 0.005644350007059984,
+    "makespan": 72
+   },
+   {
+    "time": 0.36547886100015603,
+    "makespan": 70
+   },
+   {
+    "time": 0.46932522200222593,
+    "makespan": 69
+   }
+  ],
+  "runtime": 0.5000185000099009,
+  "iterations": 610,
+  "restarts": 0,
+  "method": "random_sampling",
+  "budget": 0.5,
+  "seed": 0,
+  "ratio_lb": 1.4375
+ },
+ {
+  "makespan": 77,
+  "trace": [
+   {
+    "time": 0.024207998998463154,
+    "makespan": 98
+   },
+   {
+    "time": 0.027601524998317473,
+    "makespan": 91
+   },
+   {
+    "time": 0.02898785199795384,
+    "makespan": 82
+   },
+   {
+    "time": 0.10984860200551338,
+    "makespan": 79
+   },
+   {
+    "time": 0.3832040270062862,
+    "makespan": 77
+   }
+  ],
+  "runtime": 0.5008074229990598,
+  "iterations": 336,
+  "restarts": 0,
+  "method": "random_delays",
+  "budget": 0.5,
+  "seed": 0,
+  "ratio_lb": 1.6041666666666667
+ },
+ {
+  "makespan": null,
+  "solver_makespan": null,
+  "bound": 33.0,
+  "status": "UNKNOWN",
+  "trace": [],
+  "runtime": 0.5053334080002969,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_1",
+  "budget": 0.5,
+  "seed": 0,
+  "ratio_lb": null,
+  "makespan_by_strict_deadline": null
+ },
+ {
+  "makespan": 73.0,
+  "solver_makespan": 73.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.32752061600331217,
+    "makespan": 73.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 0.514200774996425,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_8",
+  "budget": 0.5,
+  "seed": 0,
+  "ratio_lb": 1.5208333333333333,
+  "makespan_by_strict_deadline": 73.0
+ },
+ {
+  "makespan": 72,
+  "solver_makespan": 72.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.0018017739930655807,
+    "makespan": 75,
+    "source": "hint"
+   },
+   {
+    "time": 0.005727080992073752,
+    "makespan": 72,
+    "source": "hint"
+   }
+  ],
+  "runtime": 0.5099271340004634,
+  "hint_makespan": 72,
+  "hint_time": 0.10044256199034862,
+  "method": "cpsat_hint_1",
+  "budget": 0.5,
+  "seed": 0,
+  "ratio_lb": 1.5,
+  "makespan_by_strict_deadline": 72
+ },
+ {
+  "makespan": 66.0,
+  "solver_makespan": 66.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.001819727011024952,
+    "makespan": 75,
+    "source": "hint"
+   },
+   {
+    "time": 0.005719688007957302,
+    "makespan": 72,
+    "source": "hint"
+   },
+   {
+    "time": 0.2369232990022283,
+    "makespan": 71.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 0.5168068740022136,
+    "makespan": 66.0,
+    "bound": 33.0,
+    "source": "cpsat_final_return"
+   }
+  ],
+  "runtime": 0.5168068740022136,
+  "hint_makespan": 72,
+  "hint_time": 0.10077784900204279,
+  "method": "cpsat_hint_8",
+  "budget": 0.5,
+  "seed": 0,
+  "ratio_lb": 1.375,
+  "makespan_by_strict_deadline": 71.0
+ },
+ {
+  "makespan": 70,
+  "trace": [
+   {
+    "time": 0.0029311029938980937,
+    "makespan": 70
+   }
+  ],
+  "runtime": 0.5004664099978982,
+  "iterations": 483,
+  "restarts": 1,
+  "method": "rollout",
+  "budget": 0.5,
+  "seed": 1,
+  "ratio_lb": 1.4583333333333333
+ },
+ {
+  "makespan": 70,
+  "trace": [
+   {
+    "time": 0.001596877002157271,
+    "makespan": 74
+   },
+   {
+    "time": 0.004065779998200014,
+    "makespan": 71
+   },
+   {
+    "time": 0.09451018300023861,
+    "makespan": 70
+   }
+  ],
+  "runtime": 0.5003373349900357,
+  "iterations": 609,
+  "restarts": 0,
+  "method": "random_sampling",
+  "budget": 0.5,
+  "seed": 1,
+  "ratio_lb": 1.4583333333333333
+ },
+ {
+  "makespan": 77,
+  "trace": [
+   {
+    "time": 0.02442784899903927,
+    "makespan": 88
+   },
+   {
+    "time": 0.027657220998662524,
+    "makespan": 85
+   },
+   {
+    "time": 0.033365616996889,
+    "makespan": 82
+   },
+   {
+    "time": 0.0634578339959262,
+    "makespan": 80
+   },
+   {
+    "time": 0.08897753100609407,
+    "makespan": 78
+   },
+   {
+    "time": 0.4690960629959591,
+    "makespan": 77
+   }
+  ],
+  "runtime": 0.5004272460064385,
+  "iterations": 335,
+  "restarts": 0,
+  "method": "random_delays",
+  "budget": 0.5,
+  "seed": 1,
+  "ratio_lb": 1.6041666666666667
+ },
+ {
+  "makespan": null,
+  "solver_makespan": null,
+  "bound": 33.0,
+  "status": "UNKNOWN",
+  "trace": [],
+  "runtime": 0.5106168979982613,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_1",
+  "budget": 0.5,
+  "seed": 1,
+  "ratio_lb": null,
+  "makespan_by_strict_deadline": null
+ },
+ {
+  "makespan": 72.0,
+  "solver_makespan": 72.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.5158466930006398,
+    "makespan": 72.0,
+    "bound": 33.0,
+    "source": "cpsat_final_return"
+   }
+  ],
+  "runtime": 0.5158466930006398,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_8",
+  "budget": 0.5,
+  "seed": 1,
+  "ratio_lb": 1.5,
+  "makespan_by_strict_deadline": null
+ },
+ {
+  "makespan": 70,
+  "solver_makespan": 70.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.001682711998000741,
+    "makespan": 74,
+    "source": "hint"
+   },
+   {
+    "time": 0.004071411996847019,
+    "makespan": 71,
+    "source": "hint"
+   },
+   {
+    "time": 0.09477178499219008,
+    "makespan": 70,
+    "source": "hint"
+   }
+  ],
+  "runtime": 0.5086029089870863,
+  "hint_makespan": 70,
+  "hint_time": 0.10049318798701279,
+  "method": "cpsat_hint_1",
+  "budget": 0.5,
+  "seed": 1,
+  "ratio_lb": 1.4583333333333333,
+  "makespan_by_strict_deadline": 70
+ },
+ {
+  "makespan": 64.0,
+  "solver_makespan": 64.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.0016376019921153784,
+    "makespan": 74,
+    "source": "hint"
+   },
+   {
+    "time": 0.004153765999944881,
+    "makespan": 71,
+    "source": "hint"
+   },
+   {
+    "time": 0.09319572598906234,
+    "makespan": 70,
+    "source": "hint"
+   },
+   {
+    "time": 0.4263987499871291,
+    "makespan": 64.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 0.5166740659915376,
+  "hint_makespan": 70,
+  "hint_time": 0.10050817400042433,
+  "method": "cpsat_hint_8",
+  "budget": 0.5,
+  "seed": 1,
+  "ratio_lb": 1.3333333333333333,
+  "makespan_by_strict_deadline": 64.0
+ },
+ {
+  "makespan": 70,
+  "trace": [
+   {
+    "time": 0.003012645000126213,
+    "makespan": 75
+   },
+   {
+    "time": 0.014060456000152044,
+    "makespan": 73
+   },
+   {
+    "time": 0.020778153993887827,
+    "makespan": 72
+   },
+   {
+    "time": 0.11151415199856274,
+    "makespan": 71
+   },
+   {
+    "time": 0.21117859199875966,
+    "makespan": 70
+   }
+  ],
+  "runtime": 0.5004338869912317,
+  "iterations": 493,
+  "restarts": 1,
+  "method": "rollout",
+  "budget": 0.5,
+  "seed": 2,
+  "ratio_lb": 1.4583333333333333
+ },
+ {
+  "makespan": 68,
+  "trace": [
+   {
+    "time": 0.0016011970001272857,
+    "makespan": 72
+   },
+   {
+    "time": 0.04934840300120413,
+    "makespan": 71
+   },
+   {
+    "time": 0.10899731100653298,
+    "makespan": 68
+   }
+  ],
+  "runtime": 0.500686717001372,
+  "iterations": 602,
+  "restarts": 0,
+  "method": "random_sampling",
+  "budget": 0.5,
+  "seed": 2,
+  "ratio_lb": 1.4166666666666667
+ },
+ {
+  "makespan": 79,
+  "trace": [
+   {
+    "time": 0.02446364900970366,
+    "makespan": 83
+   },
+   {
+    "time": 0.046044058006373234,
+    "makespan": 81
+   },
+   {
+    "time": 0.1607889820006676,
+    "makespan": 80
+   },
+   {
+    "time": 0.3602794220059877,
+    "makespan": 79
+   }
+  ],
+  "runtime": 0.5001311790110776,
+  "iterations": 337,
+  "restarts": 0,
+  "method": "random_delays",
+  "budget": 0.5,
+  "seed": 2,
+  "ratio_lb": 1.6458333333333333
+ },
+ {
+  "makespan": null,
+  "solver_makespan": null,
+  "bound": 33.0,
+  "status": "UNKNOWN",
+  "trace": [],
+  "runtime": 0.5084383570065256,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_1",
+  "budget": 0.5,
+  "seed": 2,
+  "ratio_lb": null,
+  "makespan_by_strict_deadline": null
+ },
+ {
+  "makespan": null,
+  "solver_makespan": null,
+  "bound": 33.0,
+  "status": "UNKNOWN",
+  "trace": [],
+  "runtime": 0.5115763950016117,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_8",
+  "budget": 0.5,
+  "seed": 2,
+  "ratio_lb": null,
+  "makespan_by_strict_deadline": null
+ },
+ {
+  "makespan": 71,
+  "solver_makespan": 71.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.0027020889974664897,
+    "makespan": 72,
+    "source": "hint"
+   },
+   {
+    "time": 0.05074088399123866,
+    "makespan": 71,
+    "source": "hint"
+   }
+  ],
+  "runtime": 0.5078710419911658,
+  "hint_makespan": 71,
+  "hint_time": 0.1000807919917861,
+  "method": "cpsat_hint_1",
+  "budget": 0.5,
+  "seed": 2,
+  "ratio_lb": 1.4791666666666667,
+  "makespan_by_strict_deadline": 71
+ },
+ {
+  "makespan": 67.0,
+  "solver_makespan": 67.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.001633281004615128,
+    "makespan": 72,
+    "source": "hint"
+   },
+   {
+    "time": 0.04965279099997133,
+    "makespan": 71,
+    "source": "hint"
+   },
+   {
+    "time": 0.5137211109977216,
+    "makespan": 67.0,
+    "bound": 33.0,
+    "source": "cpsat_final_return"
+   }
+  ],
+  "runtime": 0.5137211109977216,
+  "hint_makespan": 71,
+  "hint_time": 0.10041770800307859,
+  "method": "cpsat_hint_8",
+  "budget": 0.5,
+  "seed": 2,
+  "ratio_lb": 1.3958333333333333,
+  "makespan_by_strict_deadline": 71
+ },
+ {
+  "makespan": 70,
+  "trace": [
+   {
+    "time": 0.00309882900910452,
+    "makespan": 77
+   },
+   {
+    "time": 0.007414491003146395,
+    "makespan": 74
+   },
+   {
+    "time": 0.01866163899831008,
+    "makespan": 72
+   },
+   {
+    "time": 0.02526560401020106,
+    "makespan": 70
+   }
+  ],
+  "runtime": 1.0003431970108068,
+  "iterations": 1085,
+  "restarts": 1,
+  "method": "rollout",
+  "budget": 1.0,
+  "seed": 0,
+  "ratio_lb": 1.4583333333333333
+ },
+ {
+  "makespan": 69,
+  "trace": [
+   {
+    "time": 0.001829860993893817,
+    "makespan": 75
+   },
+   {
+    "time": 0.005770022995420732,
+    "makespan": 72
+   },
+   {
+    "time": 0.3697869049938163,
+    "makespan": 70
+   },
+   {
+    "time": 0.4729941179975867,
+    "makespan": 69
+   }
+  ],
+  "runtime": 1.0006928749935469,
+  "iterations": 1217,
+  "restarts": 0,
+  "method": "random_sampling",
+  "budget": 1.0,
+  "seed": 0,
+  "ratio_lb": 1.4375
+ },
+ {
+  "makespan": 76,
+  "trace": [
+   {
+    "time": 0.025210588006302714,
+    "makespan": 98
+   },
+   {
+    "time": 0.02843800799746532,
+    "makespan": 91
+   },
+   {
+    "time": 0.029847408004570752,
+    "makespan": 82
+   },
+   {
+    "time": 0.11122213600901887,
+    "makespan": 79
+   },
+   {
+    "time": 0.387178300996311,
+    "makespan": 77
+   },
+   {
+    "time": 0.8084391380107263,
+    "makespan": 76
+   }
+  ],
+  "runtime": 1.0004601510008797,
+  "iterations": 681,
+  "restarts": 0,
+  "method": "random_delays",
+  "budget": 1.0,
+  "seed": 0,
+  "ratio_lb": 1.5833333333333333
+ },
+ {
+  "makespan": null,
+  "solver_makespan": null,
+  "bound": 33.0,
+  "status": "UNKNOWN",
+  "trace": [],
+  "runtime": 1.0053424569923664,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_1",
+  "budget": 1.0,
+  "seed": 0,
+  "ratio_lb": null,
+  "makespan_by_strict_deadline": null
+ },
+ {
+  "makespan": 69.0,
+  "solver_makespan": 69.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.330950325995218,
+    "makespan": 73.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.0131612599943765,
+    "makespan": 69.0,
+    "bound": 33.0,
+    "source": "cpsat_final_return"
+   }
+  ],
+  "runtime": 1.0131612599943765,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_8",
+  "budget": 1.0,
+  "seed": 0,
+  "ratio_lb": 1.4375,
+  "makespan_by_strict_deadline": 73.0
+ },
+ {
+  "makespan": 70.0,
+  "solver_makespan": 70.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.002632791001815349,
+    "makespan": 75,
+    "source": "hint"
+   },
+   {
+    "time": 0.0072990470071090385,
+    "makespan": 72,
+    "source": "hint"
+   },
+   {
+    "time": 0.7520535809890134,
+    "makespan": 71.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 0.8195053019881016,
+    "makespan": 70.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 1.0099684439919656,
+  "hint_makespan": 72,
+  "hint_time": 0.20044146799773443,
+  "method": "cpsat_hint_1",
+  "budget": 1.0,
+  "seed": 0,
+  "ratio_lb": 1.4583333333333333,
+  "makespan_by_strict_deadline": 70.0
+ },
+ {
+  "makespan": 66.0,
+  "solver_makespan": 66.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.0017450750019634143,
+    "makespan": 75,
+    "source": "hint"
+   },
+   {
+    "time": 0.005625743011478335,
+    "makespan": 72,
+    "source": "hint"
+   },
+   {
+    "time": 0.33966605001478456,
+    "makespan": 71.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 0.6713561470096465,
+    "makespan": 70.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 0.7220830280130031,
+    "makespan": 69.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 0.7465153530065436,
+    "makespan": 68.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 0.7731472680170555,
+    "makespan": 67.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 0.8683994110178901,
+    "makespan": 66.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 1.0157539339998038,
+  "hint_makespan": 72,
+  "hint_time": 0.20002468601160217,
+  "method": "cpsat_hint_8",
+  "budget": 1.0,
+  "seed": 0,
+  "ratio_lb": 1.375,
+  "makespan_by_strict_deadline": 66.0
+ },
+ {
+  "makespan": 70,
+  "trace": [
+   {
+    "time": 0.0027784330013673753,
+    "makespan": 70
+   }
+  ],
+  "runtime": 1.0004117259959457,
+  "iterations": 1094,
+  "restarts": 1,
+  "method": "rollout",
+  "budget": 1.0,
+  "seed": 1,
+  "ratio_lb": 1.4583333333333333
+ },
+ {
+  "makespan": 69,
+  "trace": [
+   {
+    "time": 0.001556272996822372,
+    "makespan": 74
+   },
+   {
+    "time": 0.004004792994237505,
+    "makespan": 71
+   },
+   {
+    "time": 0.0948025389952818,
+    "makespan": 70
+   },
+   {
+    "time": 0.5949471479980275,
+    "makespan": 69
+   }
+  ],
+  "runtime": 1.000556389990379,
+  "iterations": 1226,
+  "restarts": 0,
+  "method": "random_sampling",
+  "budget": 1.0,
+  "seed": 1,
+  "ratio_lb": 1.4375
+ },
+ {
+  "makespan": 76,
+  "trace": [
+   {
+    "time": 0.023872249003034085,
+    "makespan": 88
+   },
+   {
+    "time": 0.027106172012281604,
+    "makespan": 85
+   },
+   {
+    "time": 0.03282796300482005,
+    "makespan": 82
+   },
+   {
+    "time": 0.06302093200793024,
+    "makespan": 80
+   },
+   {
+    "time": 0.08873176100314595,
+    "makespan": 78
+   },
+   {
+    "time": 0.47725980800169054,
+    "makespan": 77
+   },
+   {
+    "time": 0.5243147620058153,
+    "makespan": 76
+   }
+  ],
+  "runtime": 1.0008559210109524,
+  "iterations": 676,
+  "restarts": 0,
+  "method": "random_delays",
+  "budget": 1.0,
+  "seed": 1,
+  "ratio_lb": 1.5833333333333333
+ },
+ {
+  "makespan": null,
+  "solver_makespan": null,
+  "bound": 33.0,
+  "status": "UNKNOWN",
+  "trace": [],
+  "runtime": 1.0044660120038316,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_1",
+  "budget": 1.0,
+  "seed": 1,
+  "ratio_lb": null,
+  "makespan_by_strict_deadline": null
+ },
+ {
+  "makespan": 73.0,
+  "solver_makespan": 73.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 1.0159592949930811,
+    "makespan": 73.0,
+    "bound": 33.0,
+    "source": "cpsat_final_return"
+   }
+  ],
+  "runtime": 1.0159592949930811,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_8",
+  "budget": 1.0,
+  "seed": 1,
+  "ratio_lb": 1.5208333333333333,
+  "makespan_by_strict_deadline": null
+ },
+ {
+  "makespan": 69.0,
+  "solver_makespan": 69.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.0017014400073094293,
+    "makespan": 74,
+    "source": "hint"
+   },
+   {
+    "time": 0.0041129769961116835,
+    "makespan": 71,
+    "source": "hint"
+   },
+   {
+    "time": 0.09305403100734111,
+    "makespan": 70,
+    "source": "hint"
+   },
+   {
+    "time": 0.7777659720013617,
+    "makespan": 69.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 1.0090784920030273,
+  "hint_makespan": 70,
+  "hint_time": 0.20014391500444617,
+  "method": "cpsat_hint_1",
+  "budget": 1.0,
+  "seed": 1,
+  "ratio_lb": 1.4375,
+  "makespan_by_strict_deadline": 69.0
+ },
+ {
+  "makespan": 64.0,
+  "solver_makespan": 64.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.0016642910049995407,
+    "makespan": 74,
+    "source": "hint"
+   },
+   {
+    "time": 0.0041161849949276075,
+    "makespan": 71,
+    "source": "hint"
+   },
+   {
+    "time": 0.09301613899879158,
+    "makespan": 70,
+    "source": "hint"
+   },
+   {
+    "time": 0.5186616660066647,
+    "makespan": 64.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 1.018011841995758,
+  "hint_makespan": 70,
+  "hint_time": 0.2002772370033199,
+  "method": "cpsat_hint_8",
+  "budget": 1.0,
+  "seed": 1,
+  "ratio_lb": 1.3333333333333333,
+  "makespan_by_strict_deadline": 64.0
+ },
+ {
+  "makespan": 70,
+  "trace": [
+   {
+    "time": 0.003980403009336442,
+    "makespan": 75
+   },
+   {
+    "time": 0.018569609004771337,
+    "makespan": 73
+   },
+   {
+    "time": 0.028237695005373098,
+    "makespan": 72
+   },
+   {
+    "time": 0.12451760900148656,
+    "makespan": 71
+   },
+   {
+    "time": 0.2177555820089765,
+    "makespan": 70
+   }
+  ],
+  "runtime": 1.0004392609989736,
+  "iterations": 1058,
+  "restarts": 1,
+  "method": "rollout",
+  "budget": 1.0,
+  "seed": 2,
+  "ratio_lb": 1.4583333333333333
+ },
+ {
+  "makespan": 68,
+  "trace": [
+   {
+    "time": 0.0015902989980531856,
+    "makespan": 72
+   },
+   {
+    "time": 0.04947479999100324,
+    "makespan": 71
+   },
+   {
+    "time": 0.10917541199887637,
+    "makespan": 68
+   }
+  ],
+  "runtime": 1.0002172919921577,
+  "iterations": 1122,
+  "restarts": 0,
+  "method": "random_sampling",
+  "budget": 1.0,
+  "seed": 2,
+  "ratio_lb": 1.4166666666666667
+ },
+ {
+  "makespan": 76,
+  "trace": [
+   {
+    "time": 0.023665814005653374,
+    "makespan": 83
+   },
+   {
+    "time": 0.04510174300230574,
+    "makespan": 81
+   },
+   {
+    "time": 0.17368077400897164,
+    "makespan": 80
+   },
+   {
+    "time": 0.4035103810019791,
+    "makespan": 79
+   },
+   {
+    "time": 0.7577786470064893,
+    "makespan": 76
+   }
+  ],
+  "runtime": 1.000964812003076,
+  "iterations": 662,
+  "restarts": 0,
+  "method": "random_delays",
+  "budget": 1.0,
+  "seed": 2,
+  "ratio_lb": 1.5833333333333333
+ },
+ {
+  "makespan": null,
+  "solver_makespan": null,
+  "bound": 33.0,
+  "status": "UNKNOWN",
+  "trace": [],
+  "runtime": 1.0052127079979982,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_1",
+  "budget": 1.0,
+  "seed": 2,
+  "ratio_lb": null,
+  "makespan_by_strict_deadline": null
+ },
+ {
+  "makespan": 65.0,
+  "solver_makespan": 65.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.45727633898786735,
+    "makespan": 73.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 0.5966409879911225,
+    "makespan": 68.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.0133803589997115,
+    "makespan": 65.0,
+    "bound": 33.0,
+    "source": "cpsat_final_return"
+   }
+  ],
+  "runtime": 1.0133803589997115,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_8",
+  "budget": 1.0,
+  "seed": 2,
+  "ratio_lb": 1.3541666666666667,
+  "makespan_by_strict_deadline": 68.0
+ },
+ {
+  "makespan": 67.0,
+  "solver_makespan": 67.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.001659037996432744,
+    "makespan": 72,
+    "source": "hint"
+   },
+   {
+    "time": 0.055179595001391135,
+    "makespan": 71,
+    "source": "hint"
+   },
+   {
+    "time": 0.12393068399978802,
+    "makespan": 68,
+    "source": "hint"
+   },
+   {
+    "time": 0.6309492750006029,
+    "makespan": 67.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 1.0117312030051835,
+  "hint_makespan": 68,
+  "hint_time": 0.20030006401066203,
+  "method": "cpsat_hint_1",
+  "budget": 1.0,
+  "seed": 2,
+  "ratio_lb": 1.3958333333333333,
+  "makespan_by_strict_deadline": 67.0
+ },
+ {
+  "makespan": 64.0,
+  "solver_makespan": 64.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.0017188909987453371,
+    "makespan": 72,
+    "source": "hint"
+   },
+   {
+    "time": 0.05205537599977106,
+    "makespan": 71,
+    "source": "hint"
+   },
+   {
+    "time": 0.11160818899224978,
+    "makespan": 68,
+    "source": "hint"
+   },
+   {
+    "time": 0.365246596003999,
+    "makespan": 67.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 0.9354537030158099,
+    "makespan": 66.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.01502447600069,
+    "makespan": 64.0,
+    "bound": 33.0,
+    "source": "cpsat_final_return"
+   }
+  ],
+  "runtime": 1.01502447600069,
+  "hint_makespan": 68,
+  "hint_time": 0.200790611008415,
+  "method": "cpsat_hint_8",
+  "budget": 1.0,
+  "seed": 2,
+  "ratio_lb": 1.3333333333333333,
+  "makespan_by_strict_deadline": 66.0
+ },
+ {
+  "makespan": 70,
+  "trace": [
+   {
+    "time": 0.0029045050032436848,
+    "makespan": 77
+   },
+   {
+    "time": 0.0069728649978060275,
+    "makespan": 74
+   },
+   {
+    "time": 0.01790177999646403,
+    "makespan": 72
+   },
+   {
+    "time": 0.024216791993239895,
+    "makespan": 70
+   }
+  ],
+  "runtime": 2.0006375160010066,
+  "iterations": 2450,
+  "restarts": 2,
+  "method": "rollout",
+  "budget": 2.0,
+  "seed": 0,
+  "ratio_lb": 1.4583333333333333
+ },
+ {
+  "makespan": 69,
+  "trace": [
+   {
+    "time": 0.0018305269913980737,
+    "makespan": 75
+   },
+   {
+    "time": 0.005767825001385063,
+    "makespan": 72
+   },
+   {
+    "time": 0.3703522469877498,
+    "makespan": 70
+   },
+   {
+    "time": 0.47578469399013557,
+    "makespan": 69
+   }
+  ],
+  "runtime": 2.0001973519974854,
+  "iterations": 2433,
+  "restarts": 0,
+  "method": "random_sampling",
+  "budget": 2.0,
+  "seed": 0,
+  "ratio_lb": 1.4375
+ },
+ {
+  "makespan": 74,
+  "trace": [
+   {
+    "time": 0.023797375994035974,
+    "makespan": 98
+   },
+   {
+    "time": 0.027041014007409103,
+    "makespan": 91
+   },
+   {
+    "time": 0.028453947001253255,
+    "makespan": 82
+   },
+   {
+    "time": 0.11048244300764054,
+    "makespan": 79
+   },
+   {
+    "time": 0.3876275990041904,
+    "makespan": 77
+   },
+   {
+    "time": 0.8109566000057384,
+    "makespan": 76
+   },
+   {
+    "time": 1.2038799470028607,
+    "makespan": 74
+   }
+  ],
+  "runtime": 2.000866832997417,
+  "iterations": 1373,
+  "restarts": 0,
+  "method": "random_delays",
+  "budget": 2.0,
+  "seed": 0,
+  "ratio_lb": 1.5416666666666667
+ },
+ {
+  "makespan": null,
+  "solver_makespan": null,
+  "bound": 33.0,
+  "status": "UNKNOWN",
+  "trace": [],
+  "runtime": 2.004275906001567,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_1",
+  "budget": 2.0,
+  "seed": 0,
+  "ratio_lb": null,
+  "makespan_by_strict_deadline": null
+ },
+ {
+  "makespan": 65.0,
+  "solver_makespan": 65.0,
+  "bound": 34.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.3389289359911345,
+    "makespan": 73.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 0.7707236760033993,
+    "makespan": 70.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 2.0141173729934962,
+    "makespan": 65.0,
+    "bound": 34.0,
+    "source": "cpsat_final_return"
+   }
+  ],
+  "runtime": 2.0141173729934962,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_8",
+  "budget": 2.0,
+  "seed": 0,
+  "ratio_lb": 1.3541666666666667,
+  "makespan_by_strict_deadline": 70.0
+ },
+ {
+  "makespan": 65.0,
+  "solver_makespan": 65.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.0017761360068107024,
+    "makespan": 75,
+    "source": "hint"
+   },
+   {
+    "time": 0.005727739000576548,
+    "makespan": 72,
+    "source": "hint"
+   },
+   {
+    "time": 0.3772366100020008,
+    "makespan": 70,
+    "source": "hint"
+   },
+   {
+    "time": 0.6215700679895235,
+    "makespan": 69.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 0.7676686389895622,
+    "makespan": 68.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 0.827852645990788,
+    "makespan": 67.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.1109748639864847,
+    "makespan": 66.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.1707891279947944,
+    "makespan": 65.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 2.007897684001364,
+  "hint_makespan": 70,
+  "hint_time": 0.40061603199865203,
+  "method": "cpsat_hint_1",
+  "budget": 2.0,
+  "seed": 0,
+  "ratio_lb": 1.3541666666666667,
+  "makespan_by_strict_deadline": 65.0
+ },
+ {
+  "makespan": 64.0,
+  "solver_makespan": 64.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.0018354439962422475,
+    "makespan": 75,
+    "source": "hint"
+   },
+   {
+    "time": 0.005756322992965579,
+    "makespan": 72,
+    "source": "hint"
+   },
+   {
+    "time": 0.3788334849959938,
+    "makespan": 70,
+    "source": "hint"
+   },
+   {
+    "time": 0.5719109689962352,
+    "makespan": 68.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 0.6749186119850492,
+    "makespan": 67.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 0.74900413499563,
+    "makespan": 65.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.9419346699869493,
+    "makespan": 64.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 2.0165671900031157,
+  "hint_makespan": 70,
+  "hint_time": 0.4001535090064863,
+  "method": "cpsat_hint_8",
+  "budget": 2.0,
+  "seed": 0,
+  "ratio_lb": 1.3333333333333333,
+  "makespan_by_strict_deadline": 64.0
+ },
+ {
+  "makespan": 70,
+  "trace": [
+   {
+    "time": 0.002779294998617843,
+    "makespan": 70
+   }
+  ],
+  "runtime": 2.000793002996943,
+  "iterations": 2346,
+  "restarts": 2,
+  "method": "rollout",
+  "budget": 2.0,
+  "seed": 1,
+  "ratio_lb": 1.4583333333333333
+ },
+ {
+  "makespan": 69,
+  "trace": [
+   {
+    "time": 0.0015954450063873082,
+    "makespan": 74
+   },
+   {
+    "time": 0.004044640008942224,
+    "makespan": 71
+   },
+   {
+    "time": 0.0958658320014365,
+    "makespan": 70
+   },
+   {
+    "time": 0.608947872009594,
+    "makespan": 69
+   }
+  ],
+  "runtime": 2.000738443006412,
+  "iterations": 2378,
+  "restarts": 0,
+  "method": "random_sampling",
+  "budget": 2.0,
+  "seed": 1,
+  "ratio_lb": 1.4375
+ },
+ {
+  "makespan": 76,
+  "trace": [
+   {
+    "time": 0.023745461003272794,
+    "makespan": 88
+   },
+   {
+    "time": 0.026934471999993548,
+    "makespan": 85
+   },
+   {
+    "time": 0.03258694100077264,
+    "makespan": 82
+   },
+   {
+    "time": 0.06255259200406726,
+    "makespan": 80
+   },
+   {
+    "time": 0.08815879900066648,
+    "makespan": 78
+   },
+   {
+    "time": 0.4654505229991628,
+    "makespan": 77
+   },
+   {
+    "time": 0.5122936300031142,
+    "makespan": 76
+   }
+  ],
+  "runtime": 2.0010211129992967,
+  "iterations": 1398,
+  "restarts": 0,
+  "method": "random_delays",
+  "budget": 2.0,
+  "seed": 1,
+  "ratio_lb": 1.5833333333333333
+ },
+ {
+  "makespan": null,
+  "solver_makespan": null,
+  "bound": 33.0,
+  "status": "UNKNOWN",
+  "trace": [],
+  "runtime": 2.0058222160005243,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_1",
+  "budget": 2.0,
+  "seed": 1,
+  "ratio_lb": null,
+  "makespan_by_strict_deadline": null
+ },
+ {
+  "makespan": 66.0,
+  "solver_makespan": 66.0,
+  "bound": 34.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 1.029086530994391,
+    "makespan": 73.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.2357339849986602,
+    "makespan": 69.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.8676986409991514,
+    "makespan": 66.0,
+    "bound": 34.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 2.0140451899933396,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_8",
+  "budget": 2.0,
+  "seed": 1,
+  "ratio_lb": 1.375,
+  "makespan_by_strict_deadline": 66.0
+ },
+ {
+  "makespan": 68.0,
+  "solver_makespan": 68.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.0016475159936817363,
+    "makespan": 74,
+    "source": "hint"
+   },
+   {
+    "time": 0.004078206999110989,
+    "makespan": 71,
+    "source": "hint"
+   },
+   {
+    "time": 0.0954407609970076,
+    "makespan": 70,
+    "source": "hint"
+   },
+   {
+    "time": 0.9729288679955062,
+    "makespan": 69.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.5871349419903709,
+    "makespan": 68.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 2.0110373060015263,
+  "hint_makespan": 70,
+  "hint_time": 0.4001379950059345,
+  "method": "cpsat_hint_1",
+  "budget": 2.0,
+  "seed": 1,
+  "ratio_lb": 1.4166666666666667,
+  "makespan_by_strict_deadline": 68.0
+ },
+ {
+  "makespan": 64.0,
+  "solver_makespan": 64.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.001611694009625353,
+    "makespan": 74,
+    "source": "hint"
+   },
+   {
+    "time": 0.004021472006570548,
+    "makespan": 71,
+    "source": "hint"
+   },
+   {
+    "time": 0.09312445900286548,
+    "makespan": 70,
+    "source": "hint"
+   },
+   {
+    "time": 0.7377541760070017,
+    "makespan": 64.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 2.0184271360049024,
+  "hint_makespan": 70,
+  "hint_time": 0.40024632299900986,
+  "method": "cpsat_hint_8",
+  "budget": 2.0,
+  "seed": 1,
+  "ratio_lb": 1.3333333333333333,
+  "makespan_by_strict_deadline": 64.0
+ },
+ {
+  "makespan": 70,
+  "trace": [
+   {
+    "time": 0.002848020987585187,
+    "makespan": 75
+   },
+   {
+    "time": 0.013821853994159028,
+    "makespan": 73
+   },
+   {
+    "time": 0.020609538987628184,
+    "makespan": 72
+   },
+   {
+    "time": 0.11375174598651938,
+    "makespan": 71
+   },
+   {
+    "time": 0.20745705098670442,
+    "makespan": 70
+   }
+  ],
+  "runtime": 2.000235609986703,
+  "iterations": 2293,
+  "restarts": 1,
+  "method": "rollout",
+  "budget": 2.0,
+  "seed": 2,
+  "ratio_lb": 1.4583333333333333
+ },
+ {
+  "makespan": 68,
+  "trace": [
+   {
+    "time": 0.001618860987946391,
+    "makespan": 72
+   },
+   {
+    "time": 0.05033660099434201,
+    "makespan": 71
+   },
+   {
+    "time": 0.11190957399958279,
+    "makespan": 68
+   }
+  ],
+  "runtime": 2.0005673249979736,
+  "iterations": 2355,
+  "restarts": 0,
+  "method": "random_sampling",
+  "budget": 2.0,
+  "seed": 2,
+  "ratio_lb": 1.4166666666666667
+ },
+ {
+  "makespan": 76,
+  "trace": [
+   {
+    "time": 0.025962999992771074,
+    "makespan": 83
+   },
+   {
+    "time": 0.048470260997419246,
+    "makespan": 81
+   },
+   {
+    "time": 0.16793421299371403,
+    "makespan": 80
+   },
+   {
+    "time": 0.3876090940029826,
+    "makespan": 79
+   },
+   {
+    "time": 0.7605050799902529,
+    "makespan": 76
+   }
+  ],
+  "runtime": 2.0006041399901733,
+  "iterations": 1354,
+  "restarts": 0,
+  "method": "random_delays",
+  "budget": 2.0,
+  "seed": 2,
+  "ratio_lb": 1.5833333333333333
+ },
+ {
+  "makespan": null,
+  "solver_makespan": null,
+  "bound": 33.0,
+  "status": "UNKNOWN",
+  "trace": [],
+  "runtime": 2.0057195730041713,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_1",
+  "budget": 2.0,
+  "seed": 2,
+  "ratio_lb": null,
+  "makespan_by_strict_deadline": null
+ },
+ {
+  "makespan": 65.0,
+  "solver_makespan": 65.0,
+  "bound": 34.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 1.152194927999517,
+    "makespan": 73.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.4442814289941452,
+    "makespan": 67.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.8325851999979932,
+    "makespan": 65.0,
+    "bound": 34.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 2.0176126759906765,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_8",
+  "budget": 2.0,
+  "seed": 2,
+  "ratio_lb": 1.3541666666666667,
+  "makespan_by_strict_deadline": 65.0
+ },
+ {
+  "makespan": 64.0,
+  "solver_makespan": 64.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.0016709070041542873,
+    "makespan": 72,
+    "source": "hint"
+   },
+   {
+    "time": 0.04966023900487926,
+    "makespan": 71,
+    "source": "hint"
+   },
+   {
+    "time": 0.10951312600809615,
+    "makespan": 68,
+    "source": "hint"
+   },
+   {
+    "time": 0.7946126899914816,
+    "makespan": 67.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.23325425699295,
+    "makespan": 66.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.2739732429909054,
+    "makespan": 65.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.3850531339994632,
+    "makespan": 64.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 2.0098304919956718,
+  "hint_makespan": 68,
+  "hint_time": 0.40020528199966066,
+  "method": "cpsat_hint_1",
+  "budget": 2.0,
+  "seed": 2,
+  "ratio_lb": 1.3333333333333333,
+  "makespan_by_strict_deadline": 64.0
+ },
+ {
+  "makespan": 63.0,
+  "solver_makespan": 63.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.001637653011130169,
+    "makespan": 72,
+    "source": "hint"
+   },
+   {
+    "time": 0.0654545750003308,
+    "makespan": 71,
+    "source": "hint"
+   },
+   {
+    "time": 0.14840246899984777,
+    "makespan": 68,
+    "source": "hint"
+   },
+   {
+    "time": 0.5525389209942659,
+    "makespan": 67.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.1242320289893541,
+    "makespan": 66.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.2200119759945665,
+    "makespan": 65.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.4669226659898413,
+    "makespan": 64.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.5686021569854347,
+    "makespan": 63.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 2.0181479530001525,
+  "hint_makespan": 68,
+  "hint_time": 0.4007355159992585,
+  "method": "cpsat_hint_8",
+  "budget": 2.0,
+  "seed": 2,
+  "ratio_lb": 1.3125,
+  "makespan_by_strict_deadline": 63.0
+ },
+ {
+  "makespan": 69,
+  "trace": [
+   {
+    "time": 0.003149432988720946,
+    "makespan": 77
+   },
+   {
+    "time": 0.007420019988785498,
+    "makespan": 74
+   },
+   {
+    "time": 0.01839497999753803,
+    "makespan": 72
+   },
+   {
+    "time": 0.024789132992736995,
+    "makespan": 70
+   },
+   {
+    "time": 3.734002031997079,
+    "makespan": 69
+   }
+  ],
+  "runtime": 5.000580986001296,
+  "iterations": 6287,
+  "restarts": 3,
+  "method": "rollout",
+  "budget": 5.0,
+  "seed": 0,
+  "ratio_lb": 1.4375
+ },
+ {
+  "makespan": 69,
+  "trace": [
+   {
+    "time": 0.0017972089990507811,
+    "makespan": 75
+   },
+   {
+    "time": 0.005753766992711462,
+    "makespan": 72
+   },
+   {
+    "time": 0.37159246898954734,
+    "makespan": 70
+   },
+   {
+    "time": 0.4753945549891796,
+    "makespan": 69
+   }
+  ],
+  "runtime": 5.00046826498874,
+  "iterations": 6038,
+  "restarts": 0,
+  "method": "random_sampling",
+  "budget": 5.0,
+  "seed": 0,
+  "ratio_lb": 1.4375
+ },
+ {
+  "makespan": 74,
+  "trace": [
+   {
+    "time": 0.0242252979951445,
+    "makespan": 98
+   },
+   {
+    "time": 0.027450777997728437,
+    "makespan": 91
+   },
+   {
+    "time": 0.028832664000219665,
+    "makespan": 82
+   },
+   {
+    "time": 0.10943394000059925,
+    "makespan": 79
+   },
+   {
+    "time": 0.38029445000574924,
+    "makespan": 77
+   },
+   {
+    "time": 0.7953670639981283,
+    "makespan": 76
+   },
+   {
+    "time": 1.180850596007076,
+    "makespan": 74
+   }
+  ],
+  "runtime": 5.000682653000695,
+  "iterations": 3506,
+  "restarts": 0,
+  "method": "random_delays",
+  "budget": 5.0,
+  "seed": 0,
+  "ratio_lb": 1.5416666666666667
+ },
+ {
+  "makespan": null,
+  "solver_makespan": null,
+  "bound": 33.0,
+  "status": "UNKNOWN",
+  "trace": [],
+  "runtime": 5.0052002829907,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_1",
+  "budget": 5.0,
+  "seed": 0,
+  "ratio_lb": null,
+  "makespan_by_strict_deadline": null
+ },
+ {
+  "makespan": 63.0,
+  "solver_makespan": 63.0,
+  "bound": 47.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.3689010139933089,
+    "makespan": 73.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.175729059992591,
+    "makespan": 69.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.7255065789941,
+    "makespan": 68.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.0472702129918616,
+    "makespan": 67.0,
+    "bound": 34.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.1817189819994383,
+    "makespan": 66.0,
+    "bound": 42.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.2129369110043626,
+    "makespan": 64.0,
+    "bound": 42.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 4.09763871600444,
+    "makespan": 63.0,
+    "bound": 46.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 5.0175689780007815,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_8",
+  "budget": 5.0,
+  "seed": 0,
+  "ratio_lb": 1.3125,
+  "makespan_by_strict_deadline": 63.0
+ },
+ {
+  "makespan": 62.0,
+  "solver_makespan": 62.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.0017685900093056262,
+    "makespan": 75,
+    "source": "hint"
+   },
+   {
+    "time": 0.005667966004693881,
+    "makespan": 72,
+    "source": "hint"
+   },
+   {
+    "time": 0.37088409101124853,
+    "makespan": 70,
+    "source": "hint"
+   },
+   {
+    "time": 0.47406516400224064,
+    "makespan": 69,
+    "source": "hint"
+   },
+   {
+    "time": 1.216371140020783,
+    "makespan": 68.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.3295261200109962,
+    "makespan": 67.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.3508788930193987,
+    "makespan": 66.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.3723002490150975,
+    "makespan": 65.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.5496066020132275,
+    "makespan": 64.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.6753507100220304,
+    "makespan": 63.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 4.958233817014843,
+    "makespan": 62.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 5.006738809999661,
+  "hint_makespan": 69,
+  "hint_time": 1.0003789030015469,
+  "method": "cpsat_hint_1",
+  "budget": 5.0,
+  "seed": 0,
+  "ratio_lb": 1.2916666666666667,
+  "makespan_by_strict_deadline": 62.0
+ },
+ {
+  "makespan": 62.0,
+  "solver_makespan": 62.0,
+  "bound": 45.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.0018236000032629818,
+    "makespan": 75,
+    "source": "hint"
+   },
+   {
+    "time": 0.00595594200422056,
+    "makespan": 72,
+    "source": "hint"
+   },
+   {
+    "time": 0.3906978659942979,
+    "makespan": 70,
+    "source": "hint"
+   },
+   {
+    "time": 0.4972032020014012,
+    "makespan": 69,
+    "source": "hint"
+   },
+   {
+    "time": 1.1498277819919167,
+    "makespan": 68.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.2225073320005322,
+    "makespan": 67.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.3393470449955203,
+    "makespan": 66.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.3647843679937068,
+    "makespan": 65.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.4427463769970927,
+    "makespan": 64.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.5472443199978443,
+    "makespan": 63.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 2.1786271349992603,
+    "makespan": 62.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 5.018669926997973,
+  "hint_makespan": 69,
+  "hint_time": 1.0007826590008335,
+  "method": "cpsat_hint_8",
+  "budget": 5.0,
+  "seed": 0,
+  "ratio_lb": 1.2916666666666667,
+  "makespan_by_strict_deadline": 62.0
+ },
+ {
+  "makespan": 68,
+  "trace": [
+   {
+    "time": 0.002792284998577088,
+    "makespan": 70
+   },
+   {
+    "time": 2.1393061200069496,
+    "makespan": 69
+   },
+   {
+    "time": 3.6365169049968245,
+    "makespan": 68
+   }
+  ],
+  "runtime": 5.000232311009313,
+  "iterations": 5951,
+  "restarts": 3,
+  "method": "rollout",
+  "budget": 5.0,
+  "seed": 1,
+  "ratio_lb": 1.4166666666666667
+ },
+ {
+  "makespan": 69,
+  "trace": [
+   {
+    "time": 0.0016302869917126372,
+    "makespan": 74
+   },
+   {
+    "time": 0.0040927389927674085,
+    "makespan": 71
+   },
+   {
+    "time": 0.09629354999924544,
+    "makespan": 70
+   },
+   {
+    "time": 0.6074013280012878,
+    "makespan": 69
+   }
+  ],
+  "runtime": 5.000300075000268,
+  "iterations": 5981,
+  "restarts": 0,
+  "method": "random_sampling",
+  "budget": 5.0,
+  "seed": 1,
+  "ratio_lb": 1.4375
+ },
+ {
+  "makespan": 76,
+  "trace": [
+   {
+    "time": 0.023973868999746628,
+    "makespan": 88
+   },
+   {
+    "time": 0.027171720008482225,
+    "makespan": 85
+   },
+   {
+    "time": 0.0329070879961364,
+    "makespan": 82
+   },
+   {
+    "time": 0.06447867400129326,
+    "makespan": 80
+   },
+   {
+    "time": 0.09024142799898982,
+    "makespan": 78
+   },
+   {
+    "time": 0.47645917600311805,
+    "makespan": 77
+   },
+   {
+    "time": 0.5235871589975432,
+    "makespan": 76
+   }
+  ],
+  "runtime": 5.000986387007288,
+  "iterations": 3368,
+  "restarts": 0,
+  "method": "random_delays",
+  "budget": 5.0,
+  "seed": 1,
+  "ratio_lb": 1.5833333333333333
+ },
+ {
+  "makespan": null,
+  "solver_makespan": null,
+  "bound": 33.0,
+  "status": "UNKNOWN",
+  "trace": [],
+  "runtime": 5.006067807000363,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_1",
+  "budget": 5.0,
+  "seed": 1,
+  "ratio_lb": null,
+  "makespan_by_strict_deadline": null
+ },
+ {
+  "makespan": 66.0,
+  "solver_makespan": 66.0,
+  "bound": 47.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 1.048617894994095,
+    "makespan": 73.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 2.211867356003495,
+    "makespan": 72.0,
+    "bound": 34.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 2.3458820009982446,
+    "makespan": 71.0,
+    "bound": 34.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.2216790319944266,
+    "makespan": 70.0,
+    "bound": 45.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.5390921640064334,
+    "makespan": 69.0,
+    "bound": 46.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.7071824979939265,
+    "makespan": 67.0,
+    "bound": 46.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 5.016860268995515,
+    "makespan": 66.0,
+    "bound": 47.0,
+    "source": "cpsat_final_return"
+   }
+  ],
+  "runtime": 5.016860268995515,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_8",
+  "budget": 5.0,
+  "seed": 1,
+  "ratio_lb": 1.375,
+  "makespan_by_strict_deadline": 67.0
+ },
+ {
+  "makespan": 62.0,
+  "solver_makespan": 62.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.0016132390010170639,
+    "makespan": 74,
+    "source": "hint"
+   },
+   {
+    "time": 0.004113614995731041,
+    "makespan": 71,
+    "source": "hint"
+   },
+   {
+    "time": 0.09604736899200361,
+    "makespan": 70,
+    "source": "hint"
+   },
+   {
+    "time": 0.614531735991477,
+    "makespan": 69,
+    "source": "hint"
+   },
+   {
+    "time": 2.213739706989145,
+    "makespan": 68.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 2.262456281998311,
+    "makespan": 67.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 2.666919605995645,
+    "makespan": 66.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 2.886906852989341,
+    "makespan": 65.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 2.978117285994813,
+    "makespan": 64.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.0137645749928197,
+    "makespan": 63.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 4.022817965000286,
+    "makespan": 62.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 5.0117701979907,
+  "hint_makespan": 69,
+  "hint_time": 1.0007196959923021,
+  "method": "cpsat_hint_1",
+  "budget": 5.0,
+  "seed": 1,
+  "ratio_lb": 1.2916666666666667,
+  "makespan_by_strict_deadline": 62.0
+ },
+ {
+  "makespan": 62.0,
+  "solver_makespan": 62.0,
+  "bound": 45.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.0015787260053912178,
+    "makespan": 74,
+    "source": "hint"
+   },
+   {
+    "time": 0.00399129101424478,
+    "makespan": 71,
+    "source": "hint"
+   },
+   {
+    "time": 0.09312430401041638,
+    "makespan": 70,
+    "source": "hint"
+   },
+   {
+    "time": 0.5911362840124639,
+    "makespan": 69,
+    "source": "hint"
+   },
+   {
+    "time": 1.3891723030101275,
+    "makespan": 66.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.6219117529981304,
+    "makespan": 65.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.8186959260056028,
+    "makespan": 64.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.8900939450104488,
+    "makespan": 63.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.3599085379973985,
+    "makespan": 62.0,
+    "bound": 34.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 5.025472464010818,
+  "hint_makespan": 69,
+  "hint_time": 1.0008089860057225,
+  "method": "cpsat_hint_8",
+  "budget": 5.0,
+  "seed": 1,
+  "ratio_lb": 1.2916666666666667,
+  "makespan_by_strict_deadline": 62.0
+ },
+ {
+  "makespan": 70,
+  "trace": [
+   {
+    "time": 0.0032937590003712103,
+    "makespan": 75
+   },
+   {
+    "time": 0.01853216100425925,
+    "makespan": 73
+   },
+   {
+    "time": 0.02658677499857731,
+    "makespan": 72
+   },
+   {
+    "time": 0.13047268899390474,
+    "makespan": 71
+   },
+   {
+    "time": 0.23580666500492953,
+    "makespan": 70
+   }
+  ],
+  "runtime": 5.000512073005666,
+  "iterations": 6215,
+  "restarts": 3,
+  "method": "rollout",
+  "budget": 5.0,
+  "seed": 2,
+  "ratio_lb": 1.4583333333333333
+ },
+ {
+  "makespan": 68,
+  "trace": [
+   {
+    "time": 0.0016289240011246875,
+    "makespan": 72
+   },
+   {
+    "time": 0.0501712929981295,
+    "makespan": 71
+   },
+   {
+    "time": 0.11076973599847406,
+    "makespan": 68
+   }
+  ],
+  "runtime": 5.000599926002906,
+  "iterations": 5672,
+  "restarts": 0,
+  "method": "random_sampling",
+  "budget": 5.0,
+  "seed": 2,
+  "ratio_lb": 1.4166666666666667
+ },
+ {
+  "makespan": 76,
+  "trace": [
+   {
+    "time": 0.024859762997948565,
+    "makespan": 83
+   },
+   {
+    "time": 0.04623874300159514,
+    "makespan": 81
+   },
+   {
+    "time": 0.1603368380019674,
+    "makespan": 80
+   },
+   {
+    "time": 0.3586536959919613,
+    "makespan": 79
+   },
+   {
+    "time": 0.7131215169938514,
+    "makespan": 76
+   }
+  ],
+  "runtime": 5.000862811997649,
+  "iterations": 3533,
+  "restarts": 0,
+  "method": "random_delays",
+  "budget": 5.0,
+  "seed": 2,
+  "ratio_lb": 1.5833333333333333
+ },
+ {
+  "makespan": null,
+  "solver_makespan": null,
+  "bound": 33.0,
+  "status": "UNKNOWN",
+  "trace": [],
+  "runtime": 5.005088014004286,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_1",
+  "budget": 5.0,
+  "seed": 2,
+  "ratio_lb": null,
+  "makespan_by_strict_deadline": null
+ },
+ {
+  "makespan": 62.0,
+  "solver_makespan": 62.0,
+  "bound": 47.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.5537313069944503,
+    "makespan": 73.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 0.7450030979962321,
+    "makespan": 70.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.062643939992995,
+    "makespan": 69.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.1693206570053007,
+    "makespan": 68.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.392199570997036,
+    "makespan": 67.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.2352048019965878,
+    "makespan": 66.0,
+    "bound": 34.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.297150608006632,
+    "makespan": 63.0,
+    "bound": 39.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.8154724189953413,
+    "makespan": 62.0,
+    "bound": 46.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 5.021134566995897,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_8",
+  "budget": 5.0,
+  "seed": 2,
+  "ratio_lb": 1.2916666666666667,
+  "makespan_by_strict_deadline": 62.0
+ },
+ {
+  "makespan": 63.0,
+  "solver_makespan": 63.0,
+  "bound": 33.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.0016921040078159422,
+    "makespan": 72,
+    "source": "hint"
+   },
+   {
+    "time": 0.04974040800880175,
+    "makespan": 71,
+    "source": "hint"
+   },
+   {
+    "time": 0.1096287030086387,
+    "makespan": 68,
+    "source": "hint"
+   },
+   {
+    "time": 1.3955927100178087,
+    "makespan": 67.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.8386308690096484,
+    "makespan": 66.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.8799305820139125,
+    "makespan": 65.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.9822788400197169,
+    "makespan": 64.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.5053258030238794,
+    "makespan": 63.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 5.008434517003479,
+  "hint_makespan": 68,
+  "hint_time": 1.0005428260046756,
+  "method": "cpsat_hint_1",
+  "budget": 5.0,
+  "seed": 2,
+  "ratio_lb": 1.3125,
+  "makespan_by_strict_deadline": 63.0
+ },
+ {
+  "makespan": 62.0,
+  "solver_makespan": 62.0,
+  "bound": 43.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.001670543002546765,
+    "makespan": 72,
+    "source": "hint"
+   },
+   {
+    "time": 0.050879600006737746,
+    "makespan": 71,
+    "source": "hint"
+   },
+   {
+    "time": 0.11078826400625985,
+    "makespan": 68,
+    "source": "hint"
+   },
+   {
+    "time": 1.1578529410035117,
+    "makespan": 67.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.7328279729990754,
+    "makespan": 66.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.8279963870008942,
+    "makespan": 65.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 2.0727048010012368,
+    "makespan": 64.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 2.173363911002525,
+    "makespan": 63.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.3332006949931383,
+    "makespan": 62.0,
+    "bound": 34.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 5.02325530500093,
+  "hint_makespan": 68,
+  "hint_time": 1.0001603530108696,
+  "method": "cpsat_hint_8",
+  "budget": 5.0,
+  "seed": 2,
+  "ratio_lb": 1.2916666666666667,
+  "makespan_by_strict_deadline": 62.0
+ },
+ {
+  "makespan": 60.0,
+  "solver_makespan": 60.0,
+  "bound": 50.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 0.33042014700185973,
+    "makespan": 73.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.0274454040045384,
+    "makespan": 72.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.452040920004947,
+    "makespan": 71.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 1.9503420590044698,
+    "makespan": 69.0,
+    "bound": 34.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 2.1037575119989924,
+    "makespan": 68.0,
+    "bound": 34.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 2.918900703996769,
+    "makespan": 65.0,
+    "bound": 34.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.9123253270081477,
+    "makespan": 64.0,
+    "bound": 46.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 4.863895406000665,
+    "makespan": 63.0,
+    "bound": 47.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 12.746052425995003,
+    "makespan": 62.0,
+    "bound": 48.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 22.766208155007917,
+    "makespan": 61.0,
+    "bound": 49.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 30.8501910949999,
+    "makespan": 60.0,
+    "bound": 49.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 60.03179933600768,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_8_long",
+  "budget": 60.0,
+  "seed": 0,
+  "ratio_lb": 1.25,
+  "makespan_by_strict_deadline": 60.0
+ },
+ {
+  "makespan": 59.0,
+  "solver_makespan": 59.0,
+  "bound": 50.0,
+  "status": "FEASIBLE",
+  "trace": [
+   {
+    "time": 1.0331466979987454,
+    "makespan": 73.0,
+    "bound": 33.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 2.2524828399909893,
+    "makespan": 72.0,
+    "bound": 34.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 2.669457190990215,
+    "makespan": 71.0,
+    "bound": 34.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.2942385639908025,
+    "makespan": 70.0,
+    "bound": 46.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.3962703079887433,
+    "makespan": 68.0,
+    "bound": 46.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.4864100349950604,
+    "makespan": 67.0,
+    "bound": 46.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 3.6879257609980414,
+    "makespan": 66.0,
+    "bound": 46.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 4.464386749998084,
+    "makespan": 65.0,
+    "bound": 47.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 5.2276678849884775,
+    "makespan": 64.0,
+    "bound": 47.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 5.826623695989838,
+    "makespan": 63.0,
+    "bound": 48.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 7.580793129993253,
+    "makespan": 62.0,
+    "bound": 48.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 15.577064885001164,
+    "makespan": 60.0,
+    "bound": 49.0,
+    "source": "cpsat"
+   },
+   {
+    "time": 19.391454665994388,
+    "makespan": 59.0,
+    "bound": 49.0,
+    "source": "cpsat"
+   }
+  ],
+  "runtime": 60.029693030999624,
+  "hint_makespan": null,
+  "hint_time": 0.0,
+  "method": "cpsat_8_long",
+  "budget": 60.0,
+  "seed": 1,
+  "ratio_lb": 1.2291666666666667,
+  "makespan_by_strict_deadline": 59.0
+ }
+]

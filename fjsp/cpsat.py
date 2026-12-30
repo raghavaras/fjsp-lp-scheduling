@@ -33,6 +33,7 @@ def solve_cpsat(
     horizon: int | None = None,
     seed: int = 0,
     method: str | None = None,
+    record_trace: bool = False,
 ) -> dict:
     """Solve the FJSP with CP-SAT. Returns a dict with schedule, status,
     makespan, bound (BestObjectiveBound) and runtime."""
@@ -89,7 +90,21 @@ def solve_cpsat(
     solver.parameters.max_time_in_seconds = float(time_limit)
     solver.parameters.num_workers = int(workers)
     solver.parameters.random_seed = int(seed)
-    status = solver.solve(model)
+    trace = []
+    if record_trace:
+        class TraceCallback(cp_model.CpSolverSolutionCallback):
+            def on_solution_callback(self):
+                obj = float(self.objective_value)
+                if not trace or obj < trace[-1]["makespan"]:
+                    trace.append({
+                        "time": time.perf_counter() - t0,
+                        "solver_time": float(self.wall_time),
+                        "makespan": obj,
+                        "bound": float(self.best_objective_bound),
+                    })
+        status = solver.solve(model, TraceCallback())
+    else:
+        status = solver.solve(model)
     runtime = time.perf_counter() - t0
     status_name = solver.status_name(status)
     sched = None
@@ -111,4 +126,5 @@ def solve_cpsat(
         "bound": bound,
         "runtime": runtime,
         "hinted": hinted,
+        "trace": trace,
     }

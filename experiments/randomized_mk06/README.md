@@ -119,10 +119,75 @@ Observations:
 * Smaller delay ranges are better here: c = 0.5 beats c = 1 and c = 2 for every variant, because larger delays lengthen the parallel schedule more than they reduce congestion (median congestion 4 at c = 0.5 and 1, 3 at c = 2).
 * The rounding matters less than the left shift. The best variant is lst_load_only, although its loads are not the smallest; its job length is 50 and its load 51.
 
+## Equal wall-clock comparison
+
+Reproduce from the repository root, with no other heavy job running:
+
+~~~
+PYTHONPATH=. .venv/bin/python experiments/randomized_mk06/run_anytime_mk06.py
+~~~
+
+Each method was run separately for 0.5, 1, 2 and 5 seconds, with seeds 0, 1 and 2, sequentially on the same 8-CPU machine. The clock includes preprocessing: the dispatch heuristic that sets the CP-SAT horizon (73, as in the original benchmark), model building, and the assignment LPs for random delays. Imports are excluded.
+
+* **Rollout with restarts**: the same pruned rollout as in Part A. After each pass it restarts from the root with a new random seed and keeps the best schedule across passes. In 5 s it completed or entered 3 passes.
+* **Random sampling**: independent runs of the same randomized MWKR policy; keeps the best schedule.
+* Rollout and random sampling left-shift each new incumbent with `list_schedule`, within the time limit.
+* **Random delays**: cycles through LST, dependent and independent rounding, with delay scale c = 0.5, and keeps the best flattened or left-shifted schedule.
+* **CP-SAT**: plain, and with a hint, using 1 or 8 workers. The hinted variant spends the first 20% of the total budget on random sampling and gives the best schedule from that phase to CP-SAT as a hint; CP-SAT gets the remaining time. The combined result keeps the hint if CP-SAT does not improve it.
+
+Each cell below is best / median makespan over the 3 seeds. The number in parentheses is best makespan / 48. Since 48 is a valid lower bound, this ratio certifies C_max / OPT <= C_max / 48 for every returned schedule. A median treats a run without a solution as worse than any solution; [k/3] means that only k seeds found a schedule.
+
+| Method | 0.5 s | 1 s | 2 s | 5 s |
+|---|---|---|---|---|
+| Rollout with restarts | 70 / 70 (1.46) | 70 / 70 (1.46) | 70 / 70 (1.46) | 68 / 69 (1.42) |
+| Random sampling | 68 / 69 (1.42) | 68 / 69 (1.42) | 68 / 69 (1.42) | 68 / 69 (1.42) |
+| Random delays | 77 / 77 (1.60) | 76 / 76 (1.58) | 74 / 76 (1.54) | 74 / 76 (1.54) |
+| CP-SAT, 1 worker | - | - | - | - |
+| CP-SAT, 8 workers | 72 / 73 (1.50) [2/3] | 65 / 69 (1.35) | 65 / 65 (1.35) | 62 / 63 (1.29) |
+| CP-SAT + hint, 1 worker | 70 / 71 (1.46) | 67 / 69 (1.40) | 64 / 65 (1.33) | 62 / 62 (1.29) |
+| CP-SAT + hint, 8 workers | 64 / 66 (1.33) | 64 / 64 (1.33) | 63 / 64 (1.31) | 62 / 62 (1.29) |
+
+![Equal-time comparison](results/anytime_comparison.png)
+
+The plot uses the 5 s runs (median over 3 seeds) and one 60 s CP-SAT run. A median curve starts when at least two of the three seeds have a solution. CP-SAT with one worker found no solution in any of its short runs, so it has no curve.
+
+Additional observations:
+
+* In the 5 s runs, random sampling found its first schedule in about 0.002 s, rollout in about 0.003 s and random delays in about 0.024 s. CP-SAT with 8 workers first reported a solution between 0.369 s and 1.049 s.
+* CP-SAT's own lower bound was 33 for every run with one worker, and between 33 and 47 with 8 workers in the short runs. In all short runs it stayed below the load bound of 48.
+* The randomized methods are faster at producing a feasible schedule with a moderate certified ratio. From 1 s onward, CP-SAT with 8 workers finds better schedules, and the randomized hint gives CP-SAT a feasible schedule immediately.
+* CP-SAT can report a final solution when it stops, slightly after the time limit. The table uses the solution CP-SAT returned. The largest overrun over all runs was 0.032 s. `anytime_runs.csv` also records `makespan_by_strict_deadline`, which excludes these late CP-SAT solutions. For the saved short runs, such a late solution is timestamped at the return of the solver in `anytime_traces.csv` (`source = cpsat_final_return`).
+
+### When CP-SAT first found 59
+
+The original benchmark did not record intermediate times, so new 60 s runs of plain CP-SAT with 8 workers were recorded.
+
+| Seed | First time a makespan of 59 or better was found | Final makespan | Final bound |
+|---|---|---|---|
+| 0 | not found within 60 s | 60 | 50 |
+| 1 | 19.39 s | 59 | 50 |
+
+### A priori guarantee of random delays
+
+The ratio to 48 is an a-posteriori certificate: it is computed from the schedule actually returned. The Shmoys-Stein-Wein guarantee is a priori and asymptotic, a polylogarithmic factor with unspecified constants. It therefore does not give a single numerical makespan. The following values only show the scale of simple logarithmic factors for N = 150 operations, with the constant set to 1; they are not the exact bound of the paper.
+
+| Factor (base-2 logarithms) | Value | Factor x 48 |
+|---|---|---|
+| log N / log log N | 2.53 | 122 |
+| log N | 7.23 | 347 |
+| (log N)^2 | 52.26 | 2,508 |
+| (log N)^3 | 377.75 | 18,132 |
+
+For a concrete probabilistic statement on this instance, take the fixed LST assignment at T* = 48 (Pi = 51, P = 50, p_max = 9). With delays uniform in [0, 25] (c = 0.5), the exact distribution of the number of overlapping jobs at each machine and each integer time can be computed by convolving the independent job indicators. A union bound over machines and times gives probability at most 0.0138 that the congestion is 6 or more, and at most 0.00057 that it is 7 or more. With c = 1, these probabilities are at most 0.0063 and 0.00023. In every trial, congestion is at most 10 because Mk06 has only 10 jobs. This bounds congestion, not the length of the flattened schedule by itself.
+
+Deterministically, executing every operation of the LST assignment one after another takes 462 time units, 9.625 x 48. The observed random-delay schedules are much shorter: 74 at best in this comparison (ratio 1.54), and medians of 76 to 77. The a-posteriori ratio is the useful guarantee on Mk06.
+
+Files: `results/anytime_runs.csv`, `results/anytime_traces.csv` (first solution and every improvement), `results/anytime_runs.json`, `results/anytime_summary.md` (CP-SAT bounds and full 60 s traces).
+
 ## Limitations
 
 * One instance only, and Mk06 is the instance where the lower bound is weakest (17% below the best known), so ratios to LB = 48 overstate the distance to the optimum.
-* Rollout uses non-delay construction, a restricted candidate set (top 4 operations x 2 machines) and a single pass; it does not restart when the budget is left over.
+* Rollout uses non-delay construction and a restricted candidate set (top 4 operations x 2 machines). Part A makes a single pass; the equal wall-clock comparison uses restarts.
 * The pruning bound ignores heads and tails and the order of operations on a machine, so it prunes little.
 * The flattening used here schedules each block with list scheduling; it is a practical version of the block construction, and its length is not claimed to satisfy the expansion bound of the original analysis in every case.
 * The LST matching is not possible on the vertex of the LP with job-length limits on Mk06; controlling loads and job lengths together with a deterministic rounding remains open in this experiment.
@@ -131,7 +196,7 @@ Observations:
 
 ## Next steps
 
-* Restarted rollout (or Monte Carlo tree search) that spends the remaining budget on new passes, and rollout guided by the LP assignment.
+* Monte Carlo tree search, and rollout guided by the LP assignment.
 * Stronger pruning bounds for partial states, for example with heads and tails relative to the ready times.
 * A rounding that controls machine loads and job lengths together, for example iterative rounding on the LP with both families of constraints.
 * Delay ranges tuned per instance, and the pipeline followed by a short local search.

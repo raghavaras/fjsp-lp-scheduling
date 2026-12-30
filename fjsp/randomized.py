@@ -381,10 +381,16 @@ def rollout(
     prune: bool = True,
     policy: BasePolicy | None = None,
     lp: RemainingLoadLP | None = None,
+    deadline: float | None = None,
+    initial: Schedule | None = None,
+    on_improvement=None,
 ) -> RolloutResult:
     """Rollout of a randomized MWKR base policy with LP pruning.
 
     budget: number of base-policy completions (the initial one included).
+    deadline: optional time.perf_counter() at which to stop.
+    initial: optional incumbent carried over from a previous restart.
+    on_improvement: optional callback(schedule) for every new incumbent.
     """
     t0 = time.perf_counter()
     rng = random.Random(seed)
@@ -397,20 +403,29 @@ def rollout(
     calls = 1
     incumbent = first.schedule("rollout")
     res = RolloutResult(incumbent, incumbent.makespan, incumbent.makespan, calls)
+    if initial is not None and initial.makespan <= incumbent.makespan:
+        incumbent = initial
+    elif on_improvement is not None:
+        on_improvement(incumbent)
     res.trace.append((calls, incumbent.makespan))
+
+    def expired() -> bool:
+        return calls >= budget or (deadline is not None and time.perf_counter() >= deadline)
 
     def consider(s: Schedule) -> None:
         nonlocal incumbent
         if s.makespan < incumbent.makespan:
             incumbent = s
+            if on_improvement is not None:
+                on_improvement(s)
 
     st = root
-    while not st.done and calls < budget:
+    while not st.done and not expired():
         res.decisions += 1
         cands = candidate_actions(st, mwkr, top_ops, machines_per_op)
         best_action, best_score = None, None
         for (j, m) in cands:
-            if calls >= budget:
+            if expired():
                 break
             res.candidates += 1
             nxt = st.copy()
@@ -427,7 +442,7 @@ def rollout(
                         continue
                 score = math.inf
                 for _ in range(samples):
-                    if calls >= budget:
+                    if expired():
                         break
                     comp = policy.complete(nxt, mwkr, rng)
                     calls += 1
