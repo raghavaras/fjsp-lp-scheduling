@@ -72,9 +72,13 @@ Mk06 (10 jobs, 10 machines, 150 operations) has the loosest LP bound of the suit
 \end{itemize}
 
 \begin{center}
-  \includegraphics[width=0.86\textwidth]{fig_anytime_color.pdf}\\[-0.2em]
+  \includegraphics[width=0.62\textwidth]{fig_anytime_color.pdf}\\[-0.2em]
   {\footnotesize\color{slate} Best makespan (3 seeds) vs.\ wall-clock time on Mk06, preprocessing included (8-core CP-SAT extended to 60\,s).}
 \end{center}
+
+\section{Extension: Costs and Order Acceptance}
+
+Each job now carries a gain and a cost, and only jobs that finish within a fixed horizon $H$ can be accepted; the objective is total net gain. An acceptance LP gives an upper bound on profit, and the randomized methods gain a \emph{reject} action. On Mk06 with synthetic, seeded costs, rollout and random sampling reach the optimum (129.8) within 0.5\,s when every profitable job fits ($H=58$). Under a tight horizon ($H=44$) the best plan rejects three profitable jobs: CP-SAT finds 109.1 within 2\,s, the randomized methods stop at 98.3, and the LP bound (129.8) ignores sequencing, which points to a stronger bound as the next step.
 
 \section{Background \& Tools}
 
