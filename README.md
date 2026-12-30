@@ -155,3 +155,8 @@ experiments/randomized_mk06/  randomized approximation experiment on Mk06
 * Rolling-horizon re-planning after a machine breakdown or a rush order, reusing the relax-and-fix windows and the LP rounding, in the spirit of MPC.
 * Stronger lower bounds: machine-based cuts using heads and tails, or cuts for the time-indexed formulation.
 * Better use of the LP inside CP-SAT, for example hints built from several rounded schedules, and longer runs on Mk06 and Mk10.
+
+## Write-ups
+
+- [Executive summary (1 page)](docs/fjsp_summary.pdf): fast randomized scheduling with LP certificates.
+- [Technical write-up (2 pages)](docs/fjsp_writeup.pdf): bounds, heuristics, CP-SAT and the randomized experiments in detail.

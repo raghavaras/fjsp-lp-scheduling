@@ -1,0 +1,161 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,top=1.42cm,bottom=1.42cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage[font=footnotesize,labelfont=bf,skip=2pt]{caption}
+
+% 1960s plain black-and-white typographic setup (Computer Modern, no colour)
+\pagestyle{plain}
+\renewcommand{\baselinestretch}{0.98}
+\setlength{\parindent}{1.0em}
+\setlength{\parskip}{0.22em}
+\setlength{\intextsep}{5pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{2pt}
+\titleformat{\section}{\normalfont\small\bfseries}{\thesection.}{0.45em}{}
+\titlespacing*{\section}{0pt}{0.68em}{0.22em}
+
+\begin{document}
+\small
+
+\begin{center}
+  {\normalsize\bfseries Linear-Programming Relaxations and Randomized Schedules for the Flexible Job Shop}\\[0.2em]
+  {\footnotesize Raghav Aras, Ph.D.\ (Computer Science) \quad---\quad \texttt{github.com/raghavaras} \quad---\quad December 2026}
+\end{center}
+\vspace{-0.55em}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{-0.45em}
+
+\section{Question and Answer}
+
+On the Brandimarte (1993) flexible job shop benchmarks (Mk01--Mk10), where each job is a sequence of operations and each operation can run on several eligible machines with machine-dependent processing times, how far do linear-programming (LP) relaxations take us---as lower bounds and as heuristics---and do fast randomized methods give good schedules with a useful guarantee?
+
+\textbf{Answer.}
+(1)~As a \emph{lower bound}, a 20\,ms assignment/load LP with head--tail filtering (\texttt{lb\_headtail}) is sharp: it matches the best-known makespan on 5 of 10 instances and beats CP-SAT's 60\,s dual bound on Mk10 (186 vs.\ 183), whereas the time-indexed LP relaxation is weak (21.8--38.5\% below best known).
+(2)~As a \emph{makespan heuristic}, LP rounding, relax-and-fix, and LP-guided LNS remain 0--18.3\% above best known (5--18.3\% on 8 of 10), far behind 8-worker CP-SAT, which proves optimality on 8 of 10 instances within 60\,s; the LP heuristics pay off by warm-starting CP-SAT on Mk10 (plain finds nothing in 60\,s; hinted reaches 214) and on weighted tardiness (LP rounding beats dispatch on 9 of 10).
+(3)~On Mk06 (weakest bound, $\mathrm{LB}=48$, best known 58), single-core randomized methods return feasible schedules in 2--24\,ms while 1-worker CP-SAT finds nothing in 5\,s; from 1\,s onward, CP-SAT dominates, and the useful guarantee is the a-posteriori ratio to the LP bound, not the asymptotic polylogarithmic bound.
+
+\section{Lower Bounds on Mk01--Mk10}
+
+All schedules (130 benchmark rows plus all randomized runs) passed an independent feasibility checker. Best-known upper bounds (BKS) are from \texttt{SchedulingLab/fjsp-instances}.
+
+For a trial integer makespan $T$, \texttt{lb\_headtail} computes each operation's head $r_o$ (sum of minimum processing times of job predecessors) and tail $q_o$ (same for job successors), sets $x_{ok}=0$ whenever $r_o + p_{ok} + q_o > T$, and tests feasibility of $\sum_k x_{ok}=1$, $x_{ok}\in[0,1]$, machine loads $\sum_o p_{ok} x_{ok} \le T$, and job lengths $\sum_{o\in j}\sum_k p_{ok} x_{ok} \le T$. Binary search on $T$ finishes in $\le 0.02$\,s per instance (Table~\ref{tab:bench}).
+
+\begin{table}[ht]
+\centering
+\caption{Brandimarte Mk01--Mk10: lower bounds (gap $=(\mathrm{BKS}-\mathrm{LB})/\mathrm{BKS}$) and makespans. \texttt{lp\_lns} starts from the best of dispatch, \texttt{lp\_rounding}, and \texttt{relax\_and\_fix}. CP-SAT ran 60\,s with 8 workers; bold matches BKS.}
+\label{tab:bench}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Inst. & BKS & Disj.\ LP & TI LP (gap) & \texttt{lb\_ht} (gap) & Disp. & LP-rnd & LP-LNS & CP-SAT & CP-SAT+hint & CP-SAT LB \\
+\midrule
+Mk01 &  40 &  22.0 &  28.6 (28.5\%) &  36 (10.0\%) &  44 &  44 &  42 & \textbf{40} & \textbf{40} &  40 \\
+Mk02 &  26 &  18.0 &  20.3 (21.8\%) &  26 (0.0\%)  &  32 &  29 &  29 & \textbf{26} & \textbf{26} &  26 \\
+Mk03 & 204 &  63.0 & 134.5 (34.1\%) & 204 (0.0\%)  & 204 & 215 & 204 & \textbf{204} & \textbf{204} & 204 \\
+Mk04 &  60 &  35.0 &  45.6 (24.0\%) &  60 (0.0\%)  &  74 &  74 &  69 & \textbf{60} & \textbf{60} &  60 \\
+Mk05 & 172 &  59.0 & 109.0 (36.6\%) & 172 (0.0\%)  & 186 & 183 & 183 & \textbf{172} & \textbf{172} & 172 \\
+Mk06 &  58 &  33.0 &  43.2 (25.6\%) &  48 (17.2\%) &  73 &  68 &  68 &  59 &  59 &  50 \\
+Mk07 & 139 &  44.0 &  87.1 (37.3\%) & 138 (0.7\%)  & 157 & 152 & 152 & \textbf{139} & \textbf{139} & 139 \\
+Mk08 & 523 & 162.0 & 321.6 (38.5\%) & 523 (0.0\%)  & 533 & 525 & 525 & \textbf{523} & \textbf{523} & 523 \\
+Mk09 & 307 & 130.0 & 226.1 (26.4\%) & 299 (2.6\%)  & 331 & 335 & 331 & \textbf{307} & \textbf{307} & 307 \\
+Mk10 & 197 & 113.0 & 142.3 (27.8\%) & 186 (5.6\%)  & 233 & 239 & 233 & --- & 214 & 183 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On all ten instances, \texttt{lb\_headtail} equals the plain load bound \texttt{lb\_load}: head--tail filtering prunes assignments (e.g.\ on Mk06) without raising $T$. It hits 0\% gap on Mk02--05 and Mk08, stays tight on Mk07 (0.7\%), Mk09 (2.6\%), and Mk10 (5.6\%, exceeding CP-SAT's 183), and is loosest on Mk01 (10.0\%) and Mk06 (17.2\%). The disjunctive big-$M$ LP has gaps of 30.8--69.1\%, and the time-indexed LP (variables $x_{omt}$, solved in 0.1--59.3\,s via HiGHS interior-point without crossover) remains 21.8--38.5\% below BKS because splitting an operation across start times lets machine load exceed the LP makespan.
+
+\section{LP Heuristics, CP-SAT, and Weighted Tardiness}
+
+\textbf{Makespan.}
+\texttt{lp\_rounding} uses mean start times, $\alpha$-points, and machine masses from the time-indexed LP inside list scheduling with gap insertion. Because LP optima are not unique, the rounded schedule depends on the returned solution: on Mk02, interior-point rounds to 33 while simplex rounds to 29 (simplex is also tried when columns $\le 45{,}000$). \texttt{lp\_rounding} beats the best of five dispatch rules (SPT, LPT, MWKR, FIFO, EDD) on 5 instances (Mk02, Mk05--08), ties on 2 (Mk01, Mk04), and loses on 3 (Mk03, Mk09, Mk10). Four-window \texttt{relax\_and\_fix} builds its own schedule only on Mk01 (42) and Mk02 (32), falling back on Mk03--10; \texttt{lp\_lns} improves only Mk04 (74 to 69); the warm-started time-indexed MILP proves Mk01 optimal (40 in 19.9\,s) and otherwise does not improve its warm start in 60\,s.
+
+\textbf{CP-SAT and hints.}
+OR-Tools CP-SAT (8 workers, 60\,s) proves optimality at BKS on 8 of 10 instances (0.1--23.7\,s) and reaches 59 on Mk06 (BKS 58, bound 50). On Mk10, plain CP-SAT returns \texttt{UNKNOWN} (no schedule in 60\,s), while hinting it with the 233 \texttt{relax\_and\_fix} schedule yields 214 (8.6\% above BKS). Hints also cut proof times on Mk05 (6.7 to 2.1\,s), Mk07 (23.7 to 1.6\,s), and Mk09 (6.4 to 1.1\,s).
+
+\textbf{Weighted tardiness.}
+With synthetic due dates $d_j = \lceil 1.5 \sum_{o\in j} p_o^{\min}\rceil$ (unit weights), tardiness-oriented \texttt{lp\_rounding} beats the best dispatch rule on 9 of 10 instances (all except Mk01: 96 vs.\ 93), notably on Mk02 (30 vs.\ 52), Mk04 (197 vs.\ 336), Mk07 (904 vs.\ 1108), Mk08 (3077 vs.\ 3478), and Mk09 (1790 vs.\ 2245).
+
+\section{Randomized Methods on Mk06}
+
+We examined Mk06 (10 jobs, 10 machines, 150 operations, mean 3.27 eligible machines/op; $\mathrm{LB}=48$, $\mathrm{BKS}=58$, CP-SAT 59).
+
+\textbf{Rollout with LP pruning vs.\ random sampling.}
+Non-delay schedules are generated by a randomized MWKR policy (operation temperature 0.05 relative to mean MWKR, machine temperature 0.3). One-step rollout evaluates the top 4 ready operations $\times$ 2 earliest machines with 3 base-policy completions each, keeping the best schedule seen as incumbent (never worse than the first base-policy schedule; 0 violations in 40 runs). Partial states are pruned when a ready-time-adjusted load LP ($\sim$0.13\,ms/solve) reaches the incumbent. Across 5 seeds (budgets 250--16{,}000 completions), rollout improves initial schedules (75--82) to 69--70 (68 left-shifted), pruning 10.9\% of candidates (499/4568) at budget $\ge 4000$. Because one pass takes only 2200--2700 completions, extra budget goes unused; plain random sampling of the same policy overtakes single-pass rollout at budgets 4000--16{,}000 (median 68, best left-shifted 67).
+
+\textbf{Assignment LP $\to$ rounding $\to$ random delays.}
+Following Leighton, Maggs, and Rao (1994) and Shmoys, Stein, and Wein (1994), we solve the assignment/load LP at $T^*=48$ and its continuous optimum $T=47.407$ (simplex vertex), round machine assignments, draw independent integer job delays uniform in $[0,\lfloor c\Pi\rfloor]$ ($c\in\{0.5,1,2\}$, $\Pi=\max_m\text{load}$), flatten conflicts in blocks of length $p_{\max}=9$, and left-shift with list scheduling (300 seeds/setting). We compared independent, dependent (Gandhi et al., 2006), and Lenstra--Shmoys--Tardos (LST, 1990) rounding.
+
+Key finding: LST matching succeeds on the load-only LP vertex ($\Pi=51 \le 48+9$, job length $P=50$ at $T^*=48$), but \emph{fails} on the job-length-limited LP vertex (12 fractional operations sharing 8 machines at $T^*=48$, 13 at $T=47.407$; job-length rows break the pseudoforest structure), falling back to dependent rounding. Dependent rounding tightens machine loads over independent rounding (median $\Pi=50$ vs.\ 55 at $T^*=48$, both $P=53$). Across every variant, $c=0.5$ beats $c=1,2$ because larger delays lengthen the parallel schedule more than they cut congestion (median congestion 4 at $c\in\{0.5,1\}$, 3 at $c=2$; Figure~\ref{fig:both}a). Left shift removes most flattening idle time (medians drop from 132--202 to 87--104). The best variant (\texttt{lst\_load\_only}, $T^*=48$, $c=0.5$) yields median 87 ($1.81\times\mathrm{LB}$) and best 76 ($1.58\times\mathrm{LB}$).
+
+\section{Equal Wall-Clock Comparison on Mk06}
+
+Each method ran separately for 0.5, 1, 2, and 5\,s across 3 seeds on one 8-CPU machine, including preprocessing in the clock (Table~\ref{tab:anytime}, Figure~\ref{fig:both}b). Rollout uses restarts across passes; random delays cycles over LST, dependent, and independent rounding at $c=0.5$; hinted CP-SAT spends 20\% of the budget on random sampling and passes the best schedule as a hint.
+
+\begin{table}[ht]
+\centering
+\caption{Mk06 equal wall-clock comparison: best / median makespan over 3 seeds, with $(\text{best}/48)$ in parentheses. Dash = no feasible schedule; $[k/3]$ = $k$ of 3 seeds solved. Randomized methods ran on 1 core; 8-worker CP-SAT uses 8 cores.}
+\label{tab:anytime}
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & 0.5\,s & 1\,s & 2\,s & 5\,s \\
+\midrule
+Rollout with restarts (1 core)    & 70 / 70 (1.46) & 70 / 70 (1.46) & 70 / 70 (1.46) & 68 / 69 (1.42) \\
+Random sampling (1 core)          & 68 / 69 (1.42) & 68 / 69 (1.42) & 68 / 69 (1.42) & 68 / 69 (1.42) \\
+Random delays (1 core)            & 77 / 77 (1.60) & 76 / 76 (1.58) & 74 / 76 (1.54) & 74 / 76 (1.54) \\
+CP-SAT, 1 worker                  & ---            & ---            & ---            & ---            \\
+CP-SAT, 8 workers                 & 72 / 73 (1.50) [2/3] & 65 / 69 (1.35) & 65 / 65 (1.35) & 62 / 63 (1.29) \\
+CP-SAT + sampling hint, 1 worker  & 70 / 71 (1.46) & 67 / 69 (1.40) & 64 / 65 (1.33) & 62 / 62 (1.29) \\
+CP-SAT + sampling hint, 8 workers & 64 / 66 (1.33) & 64 / 64 (1.33) & 63 / 64 (1.31) & 62 / 62 (1.29) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[b]{0.46\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{fig_delays.pdf}\\[-2pt]
+  {\footnotesize (a) Left-shifted makespan / 48 at $T^*=48$ (300 seeds).}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.50\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{fig_anytime.pdf}\\[-2pt]
+  {\footnotesize (b) Anytime makespan on Mk06 (5\,s medians; 60\,s seed 1).}
+\end{minipage}
+\caption{Mk06 randomized experiments: (a) Tukey boxplots across rounding schemes and delay scales $c$; (b) wall-clock anytime curves (log scale). Plain 1-worker CP-SAT found no schedule in 5\,s and has no curve.}
+\label{fig:both}
+\end{figure}
+
+\textbf{Fairness and timing.}
+Randomized methods used 1 core; 8-worker CP-SAT used 8 cores. On 1 core, plain CP-SAT finds \emph{nothing} in 5\,s, whereas random sampling finds its first schedule in 0.0016\,s (rollout 0.0031\,s, delays 0.0242\,s). A 20\% random-sampling hint lets 1-worker CP-SAT reach 70 at 0.5\,s and 62 at 5\,s---matching 8-worker CP-SAT at 5\,s. Plain 8-worker CP-SAT first reports a schedule at 0.37--1.05\,s, reaches 65 at 1\,s and 62 at 5\,s, and in two 60\,s runs first reached 59 at 19.39\,s on seed 1 (seed 0 ended at 60). In all 5\,s runs, CP-SAT's own dual bound stayed at 33 (1 worker) or 33--47 (8 workers), below \texttt{lb\_headtail} = 48.
+
+\section{Guarantees, Limits, and Next Steps}
+
+\textbf{Guarantees.}
+The Shmoys--Stein--Wein polylogarithmic bound is asymptotic with unspecified constants and numerically vacuous at $N=150$: even with constant 1, $\log_2 N = 7.23$ ($\times 48 = 347$) and $(\log_2 N)^2 = 52.3$ ($\times 48 = 2508$), while trivial serial execution of the LST assignment takes $462 = 9.625\times 48$. Exact convolution of job indicators at $T^*=48$, $c=0.5$ gives $\Pr(\text{congestion}\ge 6) \le 0.0138$ (union bound), but bounds congestion, not flattened makespan. The practical guarantee is the \emph{a-posteriori certificate} $C_{\max}/\mathrm{OPT} \le C_{\max}/48$ per run ($\le 1.42$ in 0.5\,s single-core; $\le 1.29$ at 5\,s).
+
+\textbf{Limits and next steps.}
+The randomized study covers one instance (Mk06, where the 17.2\% bound gap overstates distance to optimality); sequence-dependent setup times (important for machining shops) are not yet supported by the solvers; tardiness due dates are synthetic. Next steps: (1)~restarts or Monte Carlo tree search for rollout; (2)~head--tail bounds for partial states and machine-based energetic cuts; (3)~iterative rounding controlling machine loads and job lengths together.
+
+\vspace{0.2em}
+\noindent\textbf{References.}
+{\footnotesize
+[1]~P.\ Brandimarte, \emph{Ann.\ Oper.\ Res.}\ 41 (1993), 157--183.\quad
+[2]~J.\,K.\ Lenstra, D.\,B.\ Shmoys, \'E.\ Tardos, \emph{Math.\ Program.}\ 46 (1990), 259--271.\quad
+[3]~F.\,T.\ Leighton, B.\,M.\ Maggs, S.\,B.\ Rao, \emph{Combinatorica}\ 14 (1994), 167--186.\quad
+[4]~D.\,B.\ Shmoys, C.\ Stein, J.\ Wein, \emph{SIAM J.\ Comput.}\ 23 (1994), 617--632.\quad
+[5]~R.\ Gandhi, S.\ Khuller, S.\ Parthasarathy, A.\ Srinivasan, \emph{J.\ ACM}\ 53 (2006), 324--360.
+}
+
+\end{document}

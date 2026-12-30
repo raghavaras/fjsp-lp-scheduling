@@ -1,0 +1,94 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,top=1.65cm,bottom=1.45cm,left=2.1cm,right=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{microtype}
+
+% Restrained modern executive palette
+\definecolor{navy}{HTML}{1B3A5C}
+\definecolor{teal}{HTML}{2A7B76}
+\definecolor{slate}{HTML}{5C6670}
+\definecolor{tint}{HTML}{F4F7FA}
+\definecolor{rulegray}{HTML}{D0D7DE}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\renewcommand{\baselinestretch}{1.10}
+
+\titleformat{\section}{\normalfont\normalsize\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0.95em}{0.28em}
+
+\setlist[itemize]{leftmargin=1.2em, itemsep=0.25em, topsep=0.18em, parsep=0pt, label=\textcolor{teal}{\textbullet}}
+
+\begin{document}
+\small
+
+% Header
+{\Large\bfseries\color{navy} Fast Randomized Scheduling with LP Certificates}\\[0.18em]
+{\normalsize\color{slate} Executive Summary --- Flexible Job Shop Scheduling Experiments}\\[0.32em]
+{\footnotesize\color{slate} Raghav Aras, Ph.D.\quad$\cdot$\quad\texttt{github.com/raghavaras}\quad$\cdot$\quad\texttt{raghav.aras@gmail.com}\quad$\cdot$\quad December 2026}\\[0.18em]
+{\color{navy}\rule{\textwidth}{1.2pt}}
+
+\vspace{0.3em}
+
+% Opening framing
+\noindent\colorbox{tint}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+    \vspace{0.2em}
+    \small\textbf{\color{navy}The idea.}
+    Exact solvers produce strong flexible job shop schedules given seconds and multiple cores, but can stall on hard instances or tight single-core budgets. Fast randomized methods return feasible schedules in milliseconds and pair with a cheap linear-programming (LP) lower bound to certify quality on every run.
+    \vspace{0.2em}
+  }%
+}
+
+\section{Main Contribution: Randomized Methods with a Certificate}
+
+We built and tested three lightweight, single-core randomized methods on flexible job shops (where every operation picks both a machine and a start time):
+
+\begin{itemize}
+  \item \textbf{Rollout with LP pruning.} A randomized MWKR dispatching policy with one-step rollout, incumbent tracking (never worse than the initial policy), and a fast load-LP bound ($\sim$0.13\,ms) that prunes unpromising partial states.
+  \item \textbf{Random sampling.} Independent runs of the randomized MWKR policy, left-shifting the best schedule into machine gaps.
+  \item \textbf{Load LP $\to$ rounding $\to$ random delays.} Solving the assignment/load LP, rounding machine assignments (independent, dependent, and Lenstra--Shmoys--Tardos matching), applying random job start delays (Shmoys--Stein--Wein / Leighton--Maggs--Rao), flattening conflicts, and left-shifting.
+\end{itemize}
+
+\textbf{\color{navy}Practical guarantee.}
+The classical polylogarithmic bound for random delays is asymptotic and vacuous at real shop sizes. Instead, every run delivers an \emph{a-posteriori certificate}: its makespan divided by the LP lower bound directly bounds the optimality ratio.
+
+\section{Main Results (Brandimarte Mk06)}
+
+Mk06 (10 jobs, 10 machines, 150 operations) has the loosest LP bound of the suite (LP lower bound 48, best known 58):
+
+\begin{itemize}
+  \item \textbf{Schedules in milliseconds.} Random sampling finds a feasible schedule in $\sim$2\,ms and reaches 68 within 0.5\,s ($\le 1.42\times$ LB 48) on one core---where single-core CP-SAT finds nothing in 5\,s.
+  \item \textbf{Where CP-SAT overtakes.} With 8 cores, CP-SAT pulls ahead from $\sim$1\,s onward, reaching 62 at 5\,s and 59 at $\sim$19\,s.
+  \item \textbf{Seeding CP-SAT.} Giving single-core CP-SAT a randomized starting schedule yields a feasible solution immediately and improves it to 62 by 5\,s.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.86\textwidth]{fig_anytime_color.pdf}\\[-0.2em]
+  {\footnotesize\color{slate} Best makespan (3 seeds) vs.\ wall-clock time on Mk06, preprocessing included (8-core CP-SAT extended to 60\,s).}
+\end{center}
+
+\section{Background \& Tools}
+
+\textbf{\color{navy}Benchmark context.} Across Brandimarte Mk01--Mk10, our 20\,ms assignment/load LP lower bound reaches zero gap on 5 of 10 instances, and 8-core CP-SAT matches the best-known makespan on 8 of 10 within 60\,s.
+
+\textbf{\color{navy}Tools used.} Python, HiGHS (\texttt{highspy}), OR-Tools CP-SAT, NumPy, matplotlib, and \texttt{pytest} (with an independent feasibility checker passed by every schedule), on the Brandimarte benchmarks.
+
+\vfill
+{\color{rulegray}\rule{\textwidth}{0.5pt}}\\[0.18em]
+{\scriptsize\color{slate}
+\textbf{References.}\quad
+[1] P.\ Brandimarte, \emph{Ann.\ Oper.\ Res.}\ 41 (1993), 157--183.\quad
+[2] J.\,K.\ Lenstra, D.\,B.\ Shmoys, \'E.\ Tardos, \emph{Math.\ Program.}\ 46 (1990), 259--271.\quad
+[3] D.\,B.\ Shmoys, C.\ Stein, J.\ Wein, \emph{SIAM J.\ Comput.}\ 23 (1994), 617--632.
+}
+
+\end{document}
