@@ -109,6 +109,10 @@ LP rounding for tardiness beats the best dispatch rule on 9 of 10 instances (not
 
 A separate experiment on one instance, [experiments/randomized_mk06/](experiments/randomized_mk06/README.md): rollout of a randomized MWKR policy with pruning by a ready-time-adjusted load LP, and the pipeline assignment/load LP, rounding, random delays (Shmoys-Stein-Wein style), flattening and left shift. On Mk06, rollout reaches 69-70 and plain random sampling of the same policy reaches 68; the best random-delay schedule is 76 after left shift. It also includes an [equal wall-clock comparison with CP-SAT](experiments/randomized_mk06/README.md#equal-wall-clock-comparison).
 
+## Order acceptance with a fixed horizon on Mk06
+
+See [experiments/acceptance_mk06/](experiments/acceptance_mk06/README.md): accepting a subset of jobs that can be scheduled by a fixed horizon, with an acceptance LP bound, greedy, randomized rounding, rollout and CP-SAT.
+
 ## Installation and use
 
 ~~~
