@@ -1,0 +1,131 @@
+instance,method,makespan,lp_bound,gap_to_lp_bound,runtime,feasible,weighted_tardiness,status,bound,notes
+Mk01,dispatch_best,44.000,28.602,0.5384,0.003,True,125.000,ok,,"best rule mwkr; spt=71, lpt=62, mwkr=44, fifo=69, edd=69"
+Mk01,lp_time_indexed,,28.602,,0.141,,,Optimal,28.602,"horizon 44, 4711 cols, IPM no crossover"
+Mk01,lp_rounding,44.000,28.602,0.5384,0.309,True,111.000,ok,,IPM solution; best candidate mean_start|earliest_finish|insert; simplex solution rounding 46 (0.1s)
+Mk01,relax_and_fix,42.000,28.602,0.4684,22.245,True,145.000,Optimal,,status Optimal; fallback used: False
+Mk01,lp_lns,42.000,28.602,0.4684,14.904,True,145.000,ok,,"start relax_and_fix (42); 122 iterations, 0 improvements"
+Mk01,milp_time_indexed,40.000,28.602,0.3985,19.898,True,92.000,Optimal,40.000,warm start relax_and_fix (42); horizon 42; dual bound 40.00
+Mk01,lp_disjunctive,,28.602,,0.021,,,Optimal,22.000,big-M 44
+Mk01,lb_headtail,,28.602,,0.002,,,ok,36.000,"5 assignment LPs; search range [26, 40]"
+Mk01,lb_load,,28.602,,0.002,,,ok,36.000,plain assignment/load LP without head/tail filtering
+Mk01,dispatch_best_tardiness,69.000,28.602,1.4124,0.001,True,93.000,ok,,rule edd; objective weighted tardiness
+Mk01,lp_rounding_tardiness,49.000,,,0.265,True,96.000,Optimal,21.056,tardiness LP bound 21.06; objective weighted tardiness
+Mk02,dispatch_best,32.000,20.331,0.5740,0.003,True,92.000,ok,,"best rule mwkr; spt=68, lpt=39, mwkr=32, fifo=50, edd=45"
+Mk02,lp_time_indexed,,20.331,,0.227,,,Optimal,20.331,"horizon 32, 6946 cols, IPM no crossover"
+Mk02,lp_rounding,29.000,20.331,0.4264,0.670,True,65.000,ok,,IPM solution; best candidate mean_start|earliest_finish|insert; simplex solution rounding 29 (0.4s); kept simplex rounding
+Mk02,relax_and_fix,32.000,20.331,0.5740,28.308,True,91.000,Optimal,,status Optimal; fallback used: False
+Mk02,lp_lns,29.000,20.331,0.4264,15.007,True,65.000,ok,,"start lp_rounding (29); 71 iterations, 0 improvements"
+Mk02,milp_time_indexed,29.000,20.331,0.4264,60.024,True,65.000,Time limit reached,21.000,warm start lp_rounding (29); horizon 29; dual bound 21.00
+Mk02,lp_disjunctive,,20.331,,0.072,,,Optimal,18.000,big-M 32
+Mk02,lb_headtail,,20.331,,0.003,,,ok,26.000,"3 assignment LPs; search range [24, 29]"
+Mk02,lb_load,,20.331,,0.003,,,ok,26.000,plain assignment/load LP without head/tail filtering
+Mk02,dispatch_best_tardiness,45.000,20.331,1.2134,0.002,True,52.000,ok,,rule edd; objective weighted tardiness
+Mk02,lp_rounding_tardiness,33.000,,,0.350,True,30.000,Optimal,0.000,tardiness LP bound 0.00; objective weighted tardiness
+Mk03,dispatch_best,204.000,134.500,0.5167,0.009,True,1163.000,ok,,"best rule mwkr; spt=453, lpt=275, mwkr=204, fifo=369, edd=351"
+Mk03,lp_time_indexed,,134.500,,8.316,,,Optimal,134.500,"horizon 204, 87737 cols, IPM no crossover"
+Mk03,lp_rounding,215.000,134.500,0.5985,1.641,True,1666.000,ok,,IPM solution; best candidate random35|mean_completion|preferred
+Mk03,relax_and_fix,204.000,134.500,0.5167,11.920,True,1163.000,"window 0: Time limit reached, no integral incumbent",,"status window 0: Time limit reached, no integral incumbent; fallback used: True"
+Mk03,lp_lns,204.000,134.500,0.5167,15.549,True,1163.000,ok,,"start mwkr (204); 3 iterations, 0 improvements"
+Mk03,milp_time_indexed,204.000,134.500,0.5167,60.134,True,1163.000,Time limit reached,17.000,warm start mwkr (204); horizon 204; dual bound 17.00
+Mk03,lp_disjunctive,,134.500,,0.398,,,Optimal,63.000,big-M 204
+Mk03,lb_headtail,,134.500,,0.008,,,ok,204.000,"7 assignment LPs; search range [102, 204]"
+Mk03,lb_load,,134.500,,0.007,,,ok,204.000,plain assignment/load LP without head/tail filtering
+Mk03,dispatch_best_tardiness,275.000,134.500,1.0446,0.005,True,1089.000,ok,,rule lpt; objective weighted tardiness
+Mk03,lp_rounding_tardiness,204.000,,,12.608,True,1003.000,Optimal,609.000,tardiness LP bound 609.00; objective weighted tardiness
+Mk04,dispatch_best,74.000,45.628,0.6218,0.005,True,442.000,ok,,"best rule mwkr; spt=93, lpt=103, mwkr=74, fifo=134, edd=146"
+Mk04,lp_time_indexed,,45.628,,0.470,,,Optimal,45.628,"horizon 74, 12033 cols, IPM no crossover"
+Mk04,lp_rounding,74.000,45.628,0.6218,4.944,True,405.000,ok,,IPM solution; best candidate mean_completion|earliest_finish|insert; simplex solution rounding 75 (4.3s)
+Mk04,relax_and_fix,74.000,45.628,0.6218,20.458,True,405.000,"window 1: Time limit reached, no integral incumbent",,"status window 1: Time limit reached, no integral incumbent; fallback used: True"
+Mk04,lp_lns,69.000,45.628,0.5122,15.005,True,396.000,ok,,"start lp_rounding (74); 21 iterations, 1 improvements"
+Mk04,milp_time_indexed,69.000,45.628,0.5122,60.040,True,396.000,Time limit reached,47.000,warm start lp_lns (69); horizon 69; dual bound 47.00
+Mk04,lp_disjunctive,,45.628,,0.043,,,Optimal,35.000,big-M 74
+Mk04,lb_headtail,,45.628,,0.004,,,ok,60.000,"6 assignment LPs; search range [41, 69]"
+Mk04,lb_load,,45.628,,0.003,,,ok,60.000,plain assignment/load LP without head/tail filtering
+Mk04,dispatch_best_tardiness,93.000,45.628,1.0382,0.002,True,336.000,ok,,rule spt; objective weighted tardiness
+Mk04,lp_rounding_tardiness,85.000,,,0.903,True,197.000,Optimal,51.940,tardiness LP bound 51.94; objective weighted tardiness
+Mk05,dispatch_best,186.000,108.983,0.7067,0.006,True,1609.000,ok,,"best rule mwkr; spt=265, lpt=224, mwkr=186, fifo=230, edd=242"
+Mk05,lp_time_indexed,,108.983,,2.924,,,Optimal,108.983,"horizon 186, 32630 cols, IPM no crossover"
+Mk05,lp_rounding,183.000,108.983,0.6792,20.630,True,1534.000,ok,,IPM solution; best candidate random81|mean_completion|preferred; simplex not optimal within 20s
+Mk05,relax_and_fix,183.000,108.983,0.6792,12.313,True,1534.000,"window 0: Time limit reached, no integral incumbent",,"status window 0: Time limit reached, no integral incumbent; fallback used: True"
+Mk05,lp_lns,183.000,108.983,0.6792,15.050,True,1534.000,ok,,"start lp_rounding (183); 4 iterations, 0 improvements"
+Mk05,milp_time_indexed,183.000,108.983,0.6792,60.180,True,1534.000,Time limit reached,109.000,warm start lp_rounding (183); horizon 183; dual bound 109.00
+Mk05,lp_disjunctive,,108.983,,0.080,,,Optimal,59.000,big-M 186
+Mk05,lb_headtail,,108.983,,0.003,,,ok,172.000,"5 assignment LPs; search range [168, 183]"
+Mk05,lb_load,,108.983,,0.003,,,ok,172.000,plain assignment/load LP without head/tail filtering
+Mk05,dispatch_best_tardiness,242.000,108.983,1.2205,0.003,True,971.000,ok,,rule edd; objective weighted tardiness
+Mk05,lp_rounding_tardiness,195.000,,,3.619,True,789.000,Optimal,493.758,tardiness LP bound 493.76; objective weighted tardiness
+Mk06,dispatch_best,73.000,43.151,0.6917,0.008,True,170.000,ok,,"best rule mwkr; spt=110, lpt=94, mwkr=73, fifo=99, edd=73"
+Mk06,lp_time_indexed,,43.151,,2.858,,,Optimal,43.151,"horizon 73, 33821 cols, IPM no crossover"
+Mk06,lp_rounding,68.000,43.151,0.5759,14.197,True,131.000,ok,,IPM solution; best candidate mean_completion|earliest_finish|insert; simplex solution rounding 68 (13.2s)
+Mk06,relax_and_fix,68.000,43.151,0.5759,10.161,True,131.000,"window 0: Time limit reached, no integral incumbent",,"status window 0: Time limit reached, no integral incumbent; fallback used: True"
+Mk06,lp_lns,68.000,43.151,0.5759,15.011,True,131.000,ok,,"start lp_rounding (68); 3 iterations, 0 improvements"
+Mk06,milp_time_indexed,68.000,43.151,0.5759,60.034,True,131.000,Time limit reached,44.000,warm start lp_rounding (68); horizon 68; dual bound 44.00
+Mk06,lp_disjunctive,,43.151,,1.839,,,Optimal,33.000,big-M 73
+Mk06,lb_headtail,,43.151,,0.010,,,ok,48.000,"6 assignment LPs; search range [33, 68]"
+Mk06,lb_load,,43.151,,0.009,,,ok,48.000,plain assignment/load LP without head/tail filtering
+Mk06,dispatch_best_tardiness,94.000,43.151,1.1784,0.005,True,152.000,ok,,rule lpt; objective weighted tardiness
+Mk06,lp_rounding_tardiness,71.000,,,2.403,True,143.000,Optimal,0.000,tardiness LP bound 0.00; objective weighted tardiness
+Mk07,dispatch_best,157.000,87.143,0.8016,0.007,True,1839.000,ok,,"best rule mwkr; spt=250, lpt=195, mwkr=157, fifo=204, edd=237"
+Mk07,lp_time_indexed,,87.143,,5.988,,,Optimal,87.143,"horizon 157, 41874 cols, IPM no crossover"
+Mk07,lp_rounding,152.000,87.143,0.7443,21.040,True,1679.000,ok,,IPM solution; best candidate random2|mean_start|preferred; simplex not optimal within 20s
+Mk07,relax_and_fix,152.000,87.143,0.7443,10.281,True,1679.000,"window 0: Time limit reached, no integral incumbent",,"status window 0: Time limit reached, no integral incumbent; fallback used: True"
+Mk07,lp_lns,152.000,87.143,0.7443,15.045,True,1679.000,ok,,"start lp_rounding (152); 4 iterations, 0 improvements"
+Mk07,milp_time_indexed,152.000,87.143,0.7443,60.059,True,1679.000,Time limit reached,88.000,warm start lp_rounding (152); horizon 152; dual bound 88.00
+Mk07,lp_disjunctive,,87.143,,0.204,,,Optimal,44.000,big-M 157
+Mk07,lb_headtail,,87.143,,0.006,,,ok,138.000,"5 assignment LPs; search range [130, 152]"
+Mk07,lb_load,,87.143,,0.005,,,ok,138.000,plain assignment/load LP without head/tail filtering
+Mk07,dispatch_best_tardiness,237.000,87.143,1.7197,0.005,True,1108.000,ok,,rule edd; objective weighted tardiness
+Mk07,lp_rounding_tardiness,174.000,,,5.798,True,904.000,Optimal,549.455,tardiness LP bound 549.45; objective weighted tardiness
+Mk08,dispatch_best,533.000,321.640,0.6571,0.014,True,5516.000,ok,,"best rule mwkr; spt=741, lpt=626, mwkr=533, fifo=676, edd=632"
+Mk08,lp_time_indexed,,321.640,,59.339,,,Optimal,321.640,"horizon 533, 168073 cols, IPM no crossover"
+Mk08,lp_rounding,525.000,321.640,0.6323,3.757,True,5267.000,ok,,IPM solution; best candidate random89|mean_completion|preferred
+Mk08,relax_and_fix,525.000,321.640,0.6323,11.606,True,5267.000,"window 0: Time limit reached, no integral incumbent",,"status window 0: Time limit reached, no integral incumbent; fallback used: True"
+Mk08,lp_lns,525.000,321.640,0.6323,15.129,True,5267.000,ok,,"start lp_rounding (525); 3 iterations, 0 improvements"
+Mk08,milp_time_indexed,525.000,321.640,0.6323,60.250,True,5267.000,Time limit reached,19.000,warm start lp_rounding (525); horizon 525; dual bound 19.00
+Mk08,lp_disjunctive,,321.640,,0.191,,,Optimal,162.000,big-M 533
+Mk08,lb_headtail,,321.640,,0.007,,,ok,523.000,"9 assignment LPs; search range [249, 525]"
+Mk08,lb_load,,321.640,,0.007,,,ok,523.000,plain assignment/load LP without head/tail filtering
+Mk08,dispatch_best_tardiness,632.000,321.640,0.9649,0.007,True,3478.000,ok,,rule edd; objective weighted tardiness
+Mk08,lp_rounding_tardiness,592.000,,,79.176,True,3077.000,Optimal,1687.497,tardiness LP bound 1687.50; objective weighted tardiness
+Mk09,dispatch_best,331.000,226.073,0.4641,0.016,True,2904.000,ok,,"best rule mwkr; spt=483, lpt=410, mwkr=331, fifo=431, edd=510"
+Mk09,lp_time_indexed,,226.073,,43.571,,,Optimal,226.073,"horizon 331, 194291 cols, IPM no crossover"
+Mk09,lp_rounding,335.000,226.073,0.4818,4.585,True,2754.000,ok,,IPM solution; best candidate mean_start|earliest_finish|insert
+Mk09,relax_and_fix,331.000,226.073,0.4641,11.334,True,2904.000,"window 0: Time limit reached, no integral incumbent",,"status window 0: Time limit reached, no integral incumbent; fallback used: True"
+Mk09,lp_lns,331.000,226.073,0.4641,15.103,True,2904.000,ok,,"start mwkr (331); 3 iterations, 0 improvements"
+Mk09,milp_time_indexed,331.000,226.073,0.4641,60.301,True,2904.000,Time limit reached,15.000,warm start mwkr (331); horizon 331; dual bound 15.00
+Mk09,lp_disjunctive,,226.073,,1.403,,,Optimal,130.000,big-M 331
+Mk09,lb_headtail,,226.073,,0.013,,,ok,299.000,"8 assignment LPs; search range [221, 331]"
+Mk09,lb_load,,226.073,,0.012,,,ok,299.000,plain assignment/load LP without head/tail filtering
+Mk09,dispatch_best_tardiness,510.000,226.073,1.2559,0.008,True,2245.000,ok,,rule edd; objective weighted tardiness
+Mk09,lp_rounding_tardiness,441.000,,,78.526,True,1790.000,Optimal,475.699,tardiness LP bound 475.70; objective weighted tardiness
+Mk10,dispatch_best,233.000,142.297,0.6374,0.017,True,1700.000,ok,,"best rule mwkr; spt=581, lpt=422, mwkr=233, fifo=500, edd=413"
+Mk10,lp_time_indexed,,142.297,,52.889,,,Optimal,142.297,"horizon 233, 159649 cols, IPM no crossover"
+Mk10,lp_rounding,239.000,142.297,0.6796,3.455,True,1785.000,ok,,IPM solution; best candidate mean_start|earliest_finish|insert
+Mk10,relax_and_fix,233.000,142.297,0.6374,12.396,True,1700.000,"window 0: Time limit reached, no integral incumbent",,"status window 0: Time limit reached, no integral incumbent; fallback used: True"
+Mk10,lp_lns,233.000,142.297,0.6374,15.101,True,1700.000,ok,,"start mwkr (233); 3 iterations, 0 improvements"
+Mk10,milp_time_indexed,233.000,142.297,0.6374,60.237,True,1700.000,Time limit reached,15.000,warm start mwkr (233); horizon 233; dual bound 15.00
+Mk10,lp_disjunctive,,142.297,,1.083,,,Optimal,113.000,big-M 233
+Mk10,lb_headtail,,142.297,,0.019,,,ok,186.000,"8 assignment LPs; search range [124, 233]"
+Mk10,lb_load,,142.297,,0.018,,,ok,186.000,plain assignment/load LP without head/tail filtering
+Mk10,dispatch_best_tardiness,413.000,142.297,1.9024,0.008,True,1425.000,ok,,rule edd; objective weighted tardiness
+Mk10,lp_rounding_tardiness,266.000,,,62.503,True,1323.000,Optimal,17.942,tardiness LP bound 17.94; objective weighted tardiness
+Mk01,cpsat,40,28.602,0.3985,0.059,True,115.000,OPTIMAL,40.000,"8 workers, limit 60s"
+Mk01,cpsat_warm,40,28.602,0.3985,0.036,True,101.000,OPTIMAL,40.000,hint from relax_and_fix (42); 8 workers
+Mk02,cpsat,26,20.331,0.2788,1.464,True,41.000,OPTIMAL,26.000,"8 workers, limit 60s"
+Mk02,cpsat_warm,26,20.331,0.2788,2.138,True,40.000,OPTIMAL,26.000,hint from lp_rounding (29); 8 workers
+Mk03,cpsat,204,134.500,0.5167,0.274,True,1586.000,OPTIMAL,204.000,"8 workers, limit 60s"
+Mk03,cpsat_warm,204,134.500,0.5167,0.150,True,1163.000,OPTIMAL,204.000,hint from relax_and_fix (204); 8 workers
+Mk04,cpsat,60,45.628,0.3150,0.231,True,293.000,OPTIMAL,60.000,"8 workers, limit 60s"
+Mk04,cpsat_warm,60,45.628,0.3150,0.173,True,306.000,OPTIMAL,60.000,hint from lp_rounding (74); 8 workers
+Mk05,cpsat,172,108.983,0.5782,6.713,True,1206.000,OPTIMAL,172.000,"8 workers, limit 60s"
+Mk05,cpsat_warm,172,108.983,0.5782,2.100,True,1316.000,OPTIMAL,172.000,hint from lp_rounding (183); 8 workers
+Mk06,cpsat,59,43.151,0.3673,60.025,True,79.000,FEASIBLE,50.000,"8 workers, limit 60s"
+Mk06,cpsat_warm,59,43.151,0.3673,60.027,True,81.000,FEASIBLE,50.000,hint from lp_rounding (68); 8 workers
+Mk07,cpsat,139,87.143,0.5951,23.695,True,1502.000,OPTIMAL,139.000,"8 workers, limit 60s"
+Mk07,cpsat_warm,139,87.143,0.5951,1.594,True,1207.000,OPTIMAL,139.000,hint from lp_rounding (152); 8 workers
+Mk08,cpsat,523,321.640,0.6260,0.093,True,5744.000,OPTIMAL,523.000,"8 workers, limit 60s"
+Mk08,cpsat_warm,523,321.640,0.6260,0.146,True,5291.000,OPTIMAL,523.000,hint from lp_rounding (525); 8 workers
+Mk09,cpsat,307,226.073,0.3580,6.353,True,2201.000,OPTIMAL,307.000,"8 workers, limit 60s"
+Mk09,cpsat_warm,307,226.073,0.3580,1.123,True,2399.000,OPTIMAL,307.000,hint from relax_and_fix (331); 8 workers
+Mk10,cpsat,,142.297,,60.044,,,UNKNOWN,183.000,"8 workers, limit 60s"
+Mk10,cpsat_warm,214,142.297,0.5039,60.040,True,1273.000,FEASIBLE,183.000,hint from relax_and_fix (233); 8 workers

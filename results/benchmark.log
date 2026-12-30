@@ -1,0 +1,121 @@
+[12:29:12] === Mk01: 10 jobs, 6 machines, 55 operations, avg 2.09 machines/operation
+[12:29:12]   Mk01 dispatch_best: makespan=44 bound= status=ok t=0.0s feasible=True best rule mwkr; spt=71, lpt=62, mwkr=44, fifo=69, edd=69
+[12:29:12]   Mk01 lp_time_indexed: makespan=None bound=28.60 status=Optimal t=0.1s feasible= horizon 44, 4711 cols, IPM no crossover
+[12:29:12]   Mk01 lp_rounding: makespan=44 bound= status=ok t=0.3s feasible=True IPM solution; best candidate mean_start|earliest_finish|insert; simplex solution rounding 46 (0.1s)
+[12:29:34]   Mk01 relax_and_fix: makespan=42 bound= status=Optimal t=22.2s feasible=True status Optimal; fallback used: False
+[12:29:49]   Mk01 lp_lns: makespan=42 bound= status=ok t=14.9s feasible=True start relax_and_fix (42); 122 iterations, 0 improvements
+[12:30:09]   Mk01 milp_time_indexed: makespan=40 bound=40.00 status=Optimal t=19.9s feasible=True warm start relax_and_fix (42); horizon 42; dual bound 40.00
+[12:30:09]   Mk01 lp_disjunctive: makespan=None bound=22.00 status=Optimal t=0.0s feasible= big-M 44
+[12:30:09]   Mk01 lb_headtail: makespan=None bound=36 status=ok t=0.0s feasible= 5 assignment LPs; search range [26, 40]
+[12:30:09]   Mk01 lb_load: makespan=None bound=36 status=ok t=0.0s feasible= plain assignment/load LP without head/tail filtering
+[12:30:09]   Mk01 dispatch_best_tardiness: makespan=69 bound= status=ok t=0.0s feasible=True rule edd; objective weighted tardiness
+[12:30:10]   Mk01 lp_rounding_tardiness: makespan=49 bound=21.06 status=Optimal t=0.3s feasible=True tardiness LP bound 21.06; objective weighted tardiness
+[12:30:10] === Mk02: 10 jobs, 6 machines, 58 operations, avg 4.10 machines/operation
+[12:30:10]   Mk02 dispatch_best: makespan=32 bound= status=ok t=0.0s feasible=True best rule mwkr; spt=68, lpt=39, mwkr=32, fifo=50, edd=45
+[12:30:10]   Mk02 lp_time_indexed: makespan=None bound=20.33 status=Optimal t=0.2s feasible= horizon 32, 6946 cols, IPM no crossover
+[12:30:10]   Mk02 lp_rounding: makespan=29 bound= status=ok t=0.7s feasible=True IPM solution; best candidate mean_start|earliest_finish|insert; simplex solution rounding 29 (0.4s); kept simplex rounding
+[12:30:39]   Mk02 relax_and_fix: makespan=32 bound= status=Optimal t=28.3s feasible=True status Optimal; fallback used: False
+[12:30:54]   Mk02 lp_lns: makespan=29 bound= status=ok t=15.0s feasible=True start lp_rounding (29); 71 iterations, 0 improvements
+[12:31:54]   Mk02 milp_time_indexed: makespan=29 bound=21.00 status=Time limit reached t=60.0s feasible=True warm start lp_rounding (29); horizon 29; dual bound 21.00
+[12:31:54]   Mk02 lp_disjunctive: makespan=None bound=18.00 status=Optimal t=0.1s feasible= big-M 32
+[12:31:54]   Mk02 lb_headtail: makespan=None bound=26 status=ok t=0.0s feasible= 3 assignment LPs; search range [24, 29]
+[12:31:54]   Mk02 lb_load: makespan=None bound=26 status=ok t=0.0s feasible= plain assignment/load LP without head/tail filtering
+[12:31:54]   Mk02 dispatch_best_tardiness: makespan=45 bound= status=ok t=0.0s feasible=True rule edd; objective weighted tardiness
+[12:31:54]   Mk02 lp_rounding_tardiness: makespan=33 bound=0.00 status=Optimal t=0.3s feasible=True tardiness LP bound 0.00; objective weighted tardiness
+[12:31:54] === Mk03: 15 jobs, 8 machines, 150 operations, avg 3.01 machines/operation
+[12:31:54]   Mk03 dispatch_best: makespan=204 bound= status=ok t=0.0s feasible=True best rule mwkr; spt=453, lpt=275, mwkr=204, fifo=369, edd=351
+[12:32:03]   Mk03 lp_time_indexed: makespan=None bound=134.50 status=Optimal t=8.3s feasible= horizon 204, 87737 cols, IPM no crossover
+[12:32:04]   Mk03 lp_rounding: makespan=215 bound= status=ok t=1.6s feasible=True IPM solution; best candidate random35|mean_completion|preferred
+[12:32:16]   Mk03 relax_and_fix: makespan=204 bound= status=window 0: Time limit reached, no integral incumbent t=11.9s feasible=True status window 0: Time limit reached, no integral incumbent; fallback used: True
+[12:32:32]   Mk03 lp_lns: makespan=204 bound= status=ok t=15.5s feasible=True start mwkr (204); 3 iterations, 0 improvements
+[12:33:32]   Mk03 milp_time_indexed: makespan=204 bound=17.00 status=Time limit reached t=60.1s feasible=True warm start mwkr (204); horizon 204; dual bound 17.00
+[12:33:32]   Mk03 lp_disjunctive: makespan=None bound=63.00 status=Optimal t=0.4s feasible= big-M 204
+[12:33:32]   Mk03 lb_headtail: makespan=None bound=204 status=ok t=0.0s feasible= 7 assignment LPs; search range [102, 204]
+[12:33:32]   Mk03 lb_load: makespan=None bound=204 status=ok t=0.0s feasible= plain assignment/load LP without head/tail filtering
+[12:33:32]   Mk03 dispatch_best_tardiness: makespan=275 bound= status=ok t=0.0s feasible=True rule lpt; objective weighted tardiness
+[12:33:45]   Mk03 lp_rounding_tardiness: makespan=204 bound=609.00 status=Optimal t=12.6s feasible=True tardiness LP bound 609.00; objective weighted tardiness
+[12:33:45] === Mk04: 15 jobs, 8 machines, 90 operations, avg 1.91 machines/operation
+[12:33:45]   Mk04 dispatch_best: makespan=74 bound= status=ok t=0.0s feasible=True best rule mwkr; spt=93, lpt=103, mwkr=74, fifo=134, edd=146
+[12:33:45]   Mk04 lp_time_indexed: makespan=None bound=45.63 status=Optimal t=0.5s feasible= horizon 74, 12033 cols, IPM no crossover
+[12:33:50]   Mk04 lp_rounding: makespan=74 bound= status=ok t=4.9s feasible=True IPM solution; best candidate mean_completion|earliest_finish|insert; simplex solution rounding 75 (4.3s)
+[12:34:11]   Mk04 relax_and_fix: makespan=74 bound= status=window 1: Time limit reached, no integral incumbent t=20.5s feasible=True status window 1: Time limit reached, no integral incumbent; fallback used: True
+[12:34:26]   Mk04 lp_lns: makespan=69 bound= status=ok t=15.0s feasible=True start lp_rounding (74); 21 iterations, 1 improvements
+[12:35:26]   Mk04 milp_time_indexed: makespan=69 bound=47.00 status=Time limit reached t=60.0s feasible=True warm start lp_lns (69); horizon 69; dual bound 47.00
+[12:35:26]   Mk04 lp_disjunctive: makespan=None bound=35.00 status=Optimal t=0.0s feasible= big-M 74
+[12:35:26]   Mk04 lb_headtail: makespan=None bound=60 status=ok t=0.0s feasible= 6 assignment LPs; search range [41, 69]
+[12:35:26]   Mk04 lb_load: makespan=None bound=60 status=ok t=0.0s feasible= plain assignment/load LP without head/tail filtering
+[12:35:26]   Mk04 dispatch_best_tardiness: makespan=93 bound= status=ok t=0.0s feasible=True rule spt; objective weighted tardiness
+[12:35:27]   Mk04 lp_rounding_tardiness: makespan=85 bound=51.94 status=Optimal t=0.9s feasible=True tardiness LP bound 51.94; objective weighted tardiness
+[12:35:27] === Mk05: 15 jobs, 4 machines, 106 operations, avg 1.71 machines/operation
+[12:35:27]   Mk05 dispatch_best: makespan=186 bound= status=ok t=0.0s feasible=True best rule mwkr; spt=265, lpt=224, mwkr=186, fifo=230, edd=242
+[12:35:30]   Mk05 lp_time_indexed: makespan=None bound=108.98 status=Optimal t=2.9s feasible= horizon 186, 32630 cols, IPM no crossover
+[12:35:50]   Mk05 lp_rounding: makespan=183 bound= status=ok t=20.6s feasible=True IPM solution; best candidate random81|mean_completion|preferred; simplex not optimal within 20s
+[12:36:03]   Mk05 relax_and_fix: makespan=183 bound= status=window 0: Time limit reached, no integral incumbent t=12.3s feasible=True status window 0: Time limit reached, no integral incumbent; fallback used: True
+[12:36:18]   Mk05 lp_lns: makespan=183 bound= status=ok t=15.0s feasible=True start lp_rounding (183); 4 iterations, 0 improvements
+[12:37:18]   Mk05 milp_time_indexed: makespan=183 bound=109.00 status=Time limit reached t=60.2s feasible=True warm start lp_rounding (183); horizon 183; dual bound 109.00
+[12:37:18]   Mk05 lp_disjunctive: makespan=None bound=59.00 status=Optimal t=0.1s feasible= big-M 186
+[12:37:18]   Mk05 lb_headtail: makespan=None bound=172 status=ok t=0.0s feasible= 5 assignment LPs; search range [168, 183]
+[12:37:18]   Mk05 lb_load: makespan=None bound=172 status=ok t=0.0s feasible= plain assignment/load LP without head/tail filtering
+[12:37:18]   Mk05 dispatch_best_tardiness: makespan=242 bound= status=ok t=0.0s feasible=True rule edd; objective weighted tardiness
+[12:37:22]   Mk05 lp_rounding_tardiness: makespan=195 bound=493.76 status=Optimal t=3.6s feasible=True tardiness LP bound 493.76; objective weighted tardiness
+[12:37:22] === Mk06: 10 jobs, 10 machines, 150 operations, avg 3.27 machines/operation
+[12:37:22]   Mk06 dispatch_best: makespan=73 bound= status=ok t=0.0s feasible=True best rule mwkr; spt=110, lpt=94, mwkr=73, fifo=99, edd=73
+[12:37:25]   Mk06 lp_time_indexed: makespan=None bound=43.15 status=Optimal t=2.9s feasible= horizon 73, 33821 cols, IPM no crossover
+[12:37:39]   Mk06 lp_rounding: makespan=68 bound= status=ok t=14.2s feasible=True IPM solution; best candidate mean_completion|earliest_finish|insert; simplex solution rounding 68 (13.2s)
+[12:37:49]   Mk06 relax_and_fix: makespan=68 bound= status=window 0: Time limit reached, no integral incumbent t=10.2s feasible=True status window 0: Time limit reached, no integral incumbent; fallback used: True
+[12:38:04]   Mk06 lp_lns: makespan=68 bound= status=ok t=15.0s feasible=True start lp_rounding (68); 3 iterations, 0 improvements
+[12:39:04]   Mk06 milp_time_indexed: makespan=68 bound=44.00 status=Time limit reached t=60.0s feasible=True warm start lp_rounding (68); horizon 68; dual bound 44.00
+[12:39:06]   Mk06 lp_disjunctive: makespan=None bound=33.00 status=Optimal t=1.8s feasible= big-M 73
+[12:39:06]   Mk06 lb_headtail: makespan=None bound=48 status=ok t=0.0s feasible= 6 assignment LPs; search range [33, 68]
+[12:39:06]   Mk06 lb_load: makespan=None bound=48 status=ok t=0.0s feasible= plain assignment/load LP without head/tail filtering
+[12:39:06]   Mk06 dispatch_best_tardiness: makespan=94 bound= status=ok t=0.0s feasible=True rule lpt; objective weighted tardiness
+[12:39:08]   Mk06 lp_rounding_tardiness: makespan=71 bound=0.00 status=Optimal t=2.4s feasible=True tardiness LP bound 0.00; objective weighted tardiness
+[12:39:08] === Mk07: 20 jobs, 5 machines, 100 operations, avg 2.83 machines/operation
+[12:39:08]   Mk07 dispatch_best: makespan=157 bound= status=ok t=0.0s feasible=True best rule mwkr; spt=250, lpt=195, mwkr=157, fifo=204, edd=237
+[12:39:14]   Mk07 lp_time_indexed: makespan=None bound=87.14 status=Optimal t=6.0s feasible= horizon 157, 41874 cols, IPM no crossover
+[12:39:35]   Mk07 lp_rounding: makespan=152 bound= status=ok t=21.0s feasible=True IPM solution; best candidate random2|mean_start|preferred; simplex not optimal within 20s
+[12:39:46]   Mk07 relax_and_fix: makespan=152 bound= status=window 0: Time limit reached, no integral incumbent t=10.3s feasible=True status window 0: Time limit reached, no integral incumbent; fallback used: True
+[12:40:01]   Mk07 lp_lns: makespan=152 bound= status=ok t=15.0s feasible=True start lp_rounding (152); 4 iterations, 0 improvements
+[12:41:01]   Mk07 milp_time_indexed: makespan=152 bound=88.00 status=Time limit reached t=60.1s feasible=True warm start lp_rounding (152); horizon 152; dual bound 88.00
+[12:41:01]   Mk07 lp_disjunctive: makespan=None bound=44.00 status=Optimal t=0.2s feasible= big-M 157
+[12:41:01]   Mk07 lb_headtail: makespan=None bound=138 status=ok t=0.0s feasible= 5 assignment LPs; search range [130, 152]
+[12:41:01]   Mk07 lb_load: makespan=None bound=138 status=ok t=0.0s feasible= plain assignment/load LP without head/tail filtering
+[12:41:01]   Mk07 dispatch_best_tardiness: makespan=237 bound= status=ok t=0.0s feasible=True rule edd; objective weighted tardiness
+[12:41:07]   Mk07 lp_rounding_tardiness: makespan=174 bound=549.45 status=Optimal t=5.8s feasible=True tardiness LP bound 549.45; objective weighted tardiness
+[12:41:07] === Mk08: 20 jobs, 10 machines, 225 operations, avg 1.43 machines/operation
+[12:41:07]   Mk08 dispatch_best: makespan=533 bound= status=ok t=0.0s feasible=True best rule mwkr; spt=741, lpt=626, mwkr=533, fifo=676, edd=632
+[12:42:06]   Mk08 lp_time_indexed: makespan=None bound=321.64 status=Optimal t=59.3s feasible= horizon 533, 168073 cols, IPM no crossover
+[12:42:10]   Mk08 lp_rounding: makespan=525 bound= status=ok t=3.8s feasible=True IPM solution; best candidate random89|mean_completion|preferred
+[12:42:22]   Mk08 relax_and_fix: makespan=525 bound= status=window 0: Time limit reached, no integral incumbent t=11.6s feasible=True status window 0: Time limit reached, no integral incumbent; fallback used: True
+[12:42:37]   Mk08 lp_lns: makespan=525 bound= status=ok t=15.1s feasible=True start lp_rounding (525); 3 iterations, 0 improvements
+[12:43:37]   Mk08 milp_time_indexed: makespan=525 bound=19.00 status=Time limit reached t=60.2s feasible=True warm start lp_rounding (525); horizon 525; dual bound 19.00
+[12:43:38]   Mk08 lp_disjunctive: makespan=None bound=162.00 status=Optimal t=0.2s feasible= big-M 533
+[12:43:38]   Mk08 lb_headtail: makespan=None bound=523 status=ok t=0.0s feasible= 9 assignment LPs; search range [249, 525]
+[12:43:38]   Mk08 lb_load: makespan=None bound=523 status=ok t=0.0s feasible= plain assignment/load LP without head/tail filtering
+[12:43:38]   Mk08 dispatch_best_tardiness: makespan=632 bound= status=ok t=0.0s feasible=True rule edd; objective weighted tardiness
+[12:44:57]   Mk08 lp_rounding_tardiness: makespan=592 bound=1687.50 status=Optimal t=79.2s feasible=True tardiness LP bound 1687.50; objective weighted tardiness
+[12:44:57] === Mk09: 20 jobs, 10 machines, 240 operations, avg 2.52 machines/operation
+[12:44:57]   Mk09 dispatch_best: makespan=331 bound= status=ok t=0.0s feasible=True best rule mwkr; spt=483, lpt=410, mwkr=331, fifo=431, edd=510
+[12:45:40]   Mk09 lp_time_indexed: makespan=None bound=226.07 status=Optimal t=43.6s feasible= horizon 331, 194291 cols, IPM no crossover
+[12:45:45]   Mk09 lp_rounding: makespan=335 bound= status=ok t=4.6s feasible=True IPM solution; best candidate mean_start|earliest_finish|insert
+[12:45:56]   Mk09 relax_and_fix: makespan=331 bound= status=window 0: Time limit reached, no integral incumbent t=11.3s feasible=True status window 0: Time limit reached, no integral incumbent; fallback used: True
+[12:46:11]   Mk09 lp_lns: makespan=331 bound= status=ok t=15.1s feasible=True start mwkr (331); 3 iterations, 0 improvements
+[12:47:12]   Mk09 milp_time_indexed: makespan=331 bound=15.00 status=Time limit reached t=60.3s feasible=True warm start mwkr (331); horizon 331; dual bound 15.00
+[12:47:13]   Mk09 lp_disjunctive: makespan=None bound=130.00 status=Optimal t=1.4s feasible= big-M 331
+[12:47:13]   Mk09 lb_headtail: makespan=None bound=299 status=ok t=0.0s feasible= 8 assignment LPs; search range [221, 331]
+[12:47:13]   Mk09 lb_load: makespan=None bound=299 status=ok t=0.0s feasible= plain assignment/load LP without head/tail filtering
+[12:47:13]   Mk09 dispatch_best_tardiness: makespan=510 bound= status=ok t=0.0s feasible=True rule edd; objective weighted tardiness
+[12:48:32]   Mk09 lp_rounding_tardiness: makespan=441 bound=475.70 status=Optimal t=78.5s feasible=True tardiness LP bound 475.70; objective weighted tardiness
+[12:48:32] === Mk10: 20 jobs, 15 machines, 240 operations, avg 2.98 machines/operation
+[12:48:32]   Mk10 dispatch_best: makespan=233 bound= status=ok t=0.0s feasible=True best rule mwkr; spt=581, lpt=422, mwkr=233, fifo=500, edd=413
+[12:49:25]   Mk10 lp_time_indexed: makespan=None bound=142.30 status=Optimal t=52.9s feasible= horizon 233, 159649 cols, IPM no crossover
+[12:49:28]   Mk10 lp_rounding: makespan=239 bound= status=ok t=3.5s feasible=True IPM solution; best candidate mean_start|earliest_finish|insert
+[12:49:40]   Mk10 relax_and_fix: makespan=233 bound= status=window 0: Time limit reached, no integral incumbent t=12.4s feasible=True status window 0: Time limit reached, no integral incumbent; fallback used: True
+[12:49:56]   Mk10 lp_lns: makespan=233 bound= status=ok t=15.1s feasible=True start mwkr (233); 3 iterations, 0 improvements
+[12:50:56]   Mk10 milp_time_indexed: makespan=233 bound=15.00 status=Time limit reached t=60.2s feasible=True warm start mwkr (233); horizon 233; dual bound 15.00
+[12:50:57]   Mk10 lp_disjunctive: makespan=None bound=113.00 status=Optimal t=1.1s feasible= big-M 233
+[12:50:57]   Mk10 lb_headtail: makespan=None bound=186 status=ok t=0.0s feasible= 8 assignment LPs; search range [124, 233]
+[12:50:57]   Mk10 lb_load: makespan=None bound=186 status=ok t=0.0s feasible= plain assignment/load LP without head/tail filtering
+[12:50:57]   Mk10 dispatch_best_tardiness: makespan=413 bound= status=ok t=0.0s feasible=True rule edd; objective weighted tardiness
+[12:51:59]   Mk10 lp_rounding_tardiness: makespan=266 bound=17.94 status=Optimal t=62.5s feasible=True tardiness LP bound 17.94; objective weighted tardiness
+[12:51:59] done in 1367.6s; wrote /workspace/gh/fjsp-lp-scheduling/results/results.csv
