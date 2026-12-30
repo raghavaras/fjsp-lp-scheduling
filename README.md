@@ -1,4 +1,26 @@
-# FJSP scheduling with LP-relaxation heuristics
+# Fast randomized scheduling with LP certificates
+
+**Raghav Aras, Ph.D.** · [github.com/raghavaras](https://github.com/raghavaras) · raghav.aras@gmail.com
+
+Flexible job shop scheduling (FJSP), the core problem behind production planning in machining shops: each job is a sequence of operations, and each operation can run on one of several machines with a machine-dependent time.
+
+**Main contribution: fast randomized algorithms that come with a certificate.** Exact solvers produce strong schedules given seconds and several cores, but can stall on hard instances or a single core. The randomized methods here return a feasible schedule in milliseconds, and every run is paired with a cheap linear-programming (LP) lower bound, so its quality is certified: the makespan divided by the LP bound is a proven worst-case ratio for that run.
+
+📄 **Start here:** [one-page executive summary](docs/fjsp_summary.pdf) · [two-page technical write-up](docs/fjsp_writeup.pdf)
+
+## Highlights
+
+* **Randomized methods** ([experiments/randomized_mk06](experiments/randomized_mk06/README.md)): rollout of a randomized dispatching rule with LP-based pruning, random sampling, and the pipeline *load LP → rounding → random delays* (Shmoys–Stein–Wein; Leighton–Maggs–Rao) → left shift.
+* **Speed:** on Brandimarte Mk06, random sampling reaches makespan 68 within 0.5 s on one core (at most 1.42× the LP bound of 48), while single-core CP-SAT finds no schedule in 5 s. Seeding CP-SAT with a randomized schedule gives a schedule immediately and keeps improving.
+* **Order acceptance with costs** ([experiments/acceptance_mk06](experiments/acceptance_mk06/README.md)): each job has a gain and a cost, and only jobs that finish within a fixed horizon are accepted. An acceptance LP bounds the profit, and the randomized methods gain a *reject* action.
+* **LP lower bounds** on Mk01–Mk10: an assignment LP with heads and tails, solved in about 20 ms, closes the gap to the best-known makespan on 5 of 10 instances.
+* **Reference:** OR-Tools CP-SAT matches the best-known makespan on 8 of 10 instances within 60 s on 8 cores.
+
+**Tools:** Python, HiGHS (`highspy`), OR-Tools CP-SAT, NumPy, matplotlib, pytest, with an independent feasibility checker run on every schedule.
+
+---
+
+## LP-relaxation heuristics and bounds (details)
 
 Flexible job-shop scheduling (FJSP) for small machining shops: each job is a sequence of operations, and each operation can run on one of several eligible machines with a machine-dependent processing time. The main objective is the makespan; total weighted tardiness is also supported.
 
@@ -143,6 +165,10 @@ data/brandimarte/   Mk01-Mk10
 results/            results.csv, summary.md, logs, Gantt charts
 tests/              pytest tests
 experiments/randomized_mk06/  randomized approximation experiment on Mk06
+experiments/acceptance_mk06/  order acceptance with a fixed horizon on Mk06
+fjsp/randomized.py  rollout, sampling, rounding, random delays
+fjsp/acceptance.py  order acceptance model, LP bound and methods
+docs/               executive summary and technical write-up (PDF + LaTeX)
 ~~~
 
 ## Limitations
